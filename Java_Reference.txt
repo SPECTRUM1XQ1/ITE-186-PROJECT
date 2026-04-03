@@ -1,0 +1,804 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║           POLARIS — JAVA KEYWORDS & METHODS REFERENCE               ║
+║        "What each keyword, annotation, and method does"             ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+  This reference covers every keyword, annotation, modifier,
+  method, and pattern used across all Java files in POLARIS.
+
+════════════════════════════════════════════════════════════════════════
+ SECTION 1 — ANNOTATIONS
+════════════════════════════════════════════════════════════════════════
+
+  Annotations start with @ and give special instructions to Java.
+
+  ─────────────────────────────────────────────────────────────────────
+  @FXML
+  ─────────────────────────────────────────────────────────────────────
+  What it is:
+    A JavaFX annotation that connects a Java variable or method
+    to an element defined in the FXML file.
+
+  What it does:
+    Tells JavaFX to automatically inject the FXML element into
+    this variable when the screen loads. Without @FXML, Java
+    cannot see or control the element.
+
+  Rule:
+    The variable name must EXACTLY match the fx:id in the FXML.
+    The method name must EXACTLY match the onAction/onMouseClicked
+    value in the FXML.
+
+  Used on:
+    Variables → connects to FXML elements
+    Methods   → connects to FXML event handlers
+
+  Examples in POLARIS:
+    @FXML private Button    btnHome;          → sidebar Home button
+    @FXML private Button    btnFood;          → sidebar Food button
+    @FXML private TextField searchInput;      → search text field
+    @FXML private Label     resultsLabel;     → results count label
+    @FXML private GridPane  foodCardContainer;→ card grid
+    @FXML private VBox      timelineContainer;→ festival timeline
+    @FXML private ComboBox<String> categoryFilter; → dropdown
+
+    @FXML public void initialize()     → runs on screen load
+    @FXML private void goHome()        → navigates to Home
+    @FXML private void handleSearch()  → runs the search query
+    @FXML private void filterAll()     → shows all items
+
+════════════════════════════════════════════════════════════════════════
+ SECTION 2 — ACCESS MODIFIERS
+════════════════════════════════════════════════════════════════════════
+
+  Access modifiers control who can see and use a variable or method.
+
+  ─────────────────────────────────────────────────────────────────────
+  public
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Makes the variable or method accessible from ANY class
+    anywhere in the project.
+
+  Used on:
+    Class declarations, initialize() method
+
+  Examples in POLARIS:
+    public class homeController { }       → any class can use this
+    public class DatabaseHelper { }       → any class can use this
+    public void initialize() { }          → JavaFX calls this externally
+    public void connect() { }             → controllers call this
+    public void disconnect() { }          → controllers call this
+    public void createTables() { }        → App.java calls this
+    public void insertSampleData() { }    → App.java calls this
+
+  ─────────────────────────────────────────────────────────────────────
+  private
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Makes the variable or method accessible ONLY inside
+    its own class. Other classes cannot see or use it.
+
+  Used on:
+    Variables, helper methods, internal methods
+
+  Examples in POLARIS:
+    private DatabaseHelper db = new DatabaseHelper();
+    private String cssPath = new File(...)...;
+    private void loadFoodCards(String sql) { }
+    private void createFoodCard(...) { }
+    private void loadScreen(String fxmlFile, String title) { }
+    private String getEmojiForCategory(String category) { }
+    private Connection connection;
+    private static final String DB_PATH = "...";
+
+════════════════════════════════════════════════════════════════════════
+ SECTION 3 — OTHER KEYWORDS
+════════════════════════════════════════════════════════════════════════
+
+  ─────────────────────────────────────────────────────────────────────
+  static
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Makes a variable or method belong to the CLASS itself,
+    not to any specific object created from the class.
+    All objects share the same static value.
+
+  Examples in POLARIS:
+    private static final String DB_PATH = "src/database/polaris.db";
+    private static final String DB_URL  = "jdbc:sqlite:" + DB_PATH;
+
+  ─────────────────────────────────────────────────────────────────────
+  final
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Makes a variable's value permanent — it can never be
+    changed after it is first assigned. Protects important
+    values like database paths from accidental changes.
+
+  Examples in POLARIS:
+    private static final String DB_PATH = "src/database/polaris.db";
+    private static final String DB_URL  = "jdbc:sqlite:" + DB_PATH;
+
+  ─────────────────────────────────────────────────────────────────────
+  new
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Creates a new instance (object) of a class.
+    Allocates memory and calls the class constructor.
+
+  Examples in POLARIS:
+    new DatabaseHelper()           → creates a new DB helper object
+    new File("src/fxml/home.fxml") → creates a File object
+    new Scene(root, width, height) → creates a new screen scene
+    new Label(name)                → creates a new label element
+    new Button("View Details")     → creates a new button element
+    new VBox(0, imageArea, cardInfo) → creates a new VBox layout
+    new HBox(8, nameLabel, pill)   → creates a new HBox layout
+    new StackPane(icon, price)     → creates a new StackPane
+    new Region()                   → creates an empty region
+    new java.util.HashMap<>()      → creates a new map object
+
+  ─────────────────────────────────────────────────────────────────────
+  void
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Means the method does NOT return any value when it finishes.
+    It just performs an action and ends.
+
+  Examples in POLARIS:
+    private void loadFoodCards(String sql) { }  → no return value
+    private void handleSearch() { }             → no return value
+    private void loadScreen(...) { }            → no return value
+    private void filterAll() { }               → no return value
+    public void connect() { }                  → no return value
+    public void initialize() { }              → no return value
+
+  ─────────────────────────────────────────────────────────────────────
+  return
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Exits the method and sends a value back to whoever called it.
+    Used in methods that have a return type (not void).
+
+  Examples in POLARIS:
+    return card;         → returns the completed VBox food card
+    return "🐟";         → returns the emoji string
+    return "food-card";  → returns the CSS class name string
+    return null;         → returns nothing if query fails
+    return;              → exits a void method early
+
+  ─────────────────────────────────────────────────────────────────────
+  this
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Refers to the current object (the current class instance).
+    Used to access the class's own variables and methods.
+
+  Examples in POLARIS:
+    this.connection   → the connection variable of this class
+    this.getClass()   → gets the class type of the current object
+
+════════════════════════════════════════════════════════════════════════
+ SECTION 4 — DATA TYPES
+════════════════════════════════════════════════════════════════════════
+
+  ─────────────────────────────────────────────────────────────────────
+  String
+  ─────────────────────────────────────────────────────────────────────
+  What it is:
+    A sequence of text characters.
+
+  Examples in POLARIS:
+    String name     = rs.getString("name");
+    String sql      = "SELECT * FROM food_places";
+    String cssPath  = new File(...).toURI().toString();
+    String query    = searchInput.getText().trim();
+    String category = categoryFilter.getValue();
+    String type     = rs.getString("type");
+    String emoji    = "🐟";
+
+  ─────────────────────────────────────────────────────────────────────
+  int
+  ─────────────────────────────────────────────────────────────────────
+  What it is:
+    A whole number (no decimals).
+
+  Examples in POLARIS:
+    int column      = 0;   → current grid column position
+    int row         = 0;   → current grid row position
+    int count       = 0;   → total cards loaded
+    int isHighlight = rs.getInt("is_highlight");
+    int day         = Integer.parseInt(parts[1]);
+
+  ─────────────────────────────────────────────────────────────────────
+  long
+  ─────────────────────────────────────────────────────────────────────
+  What it is:
+    A very large whole number. Used when int is too small.
+
+  Examples in POLARIS:
+    long daysUntil    = today.until(eventDate, ChronoUnit.DAYS);
+    long smallestDiff = Long.MAX_VALUE;
+
+  ─────────────────────────────────────────────────────────────────────
+  boolean
+  ─────────────────────────────────────────────────────────────────────
+  What it is:
+    A true or false value.
+
+  Examples in POLARIS:
+    boolean wasMaximized = stage.isMaximized();
+    rs.next()   → returns true if next row exists, false if done
+
+  ─────────────────────────────────────────────────────────────────────
+  double
+  ─────────────────────────────────────────────────────────────────────
+  What it is:
+    A decimal number.
+
+  Examples in POLARIS:
+    double currentWidth  = stage.getWidth();
+    double currentHeight = stage.getHeight();
+    Double.MAX_VALUE     → used to set max width on elements
+
+════════════════════════════════════════════════════════════════════════
+ SECTION 5 — CONTROL FLOW
+════════════════════════════════════════════════════════════════════════
+
+  ─────────────────────────────────────────────────────────────────────
+  if / else
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Runs a block of code only if a condition is true.
+    else runs a different block if the condition is false.
+
+  Examples in POLARIS:
+    if (query.isEmpty()) {
+        loadFoodCards("SELECT * FROM food_places");
+    } else {
+        loadFoodCards("SELECT * FROM food_places WHERE ...");
+    }
+
+    if (isHighlight == 1) {
+        dot.getStyleClass().add("timeline-dot-highlight");
+    } else {
+        dot.getStyleClass().add("timeline-dot-normal");
+    }
+
+    if (nextName != null && smallestDiff == 0) {
+        nextEventLabel.setText("🔴 HAPPENING TODAY: " + nextName);
+    } else if (nextName != null) {
+        nextEventLabel.setText("⏳ Next Event in ...");
+    } else {
+        nextEventLabel.setText("✅ No upcoming events.");
+    }
+
+  ─────────────────────────────────────────────────────────────────────
+  while
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Repeats a block of code as long as the condition is true.
+    Used to loop through all database rows one by one.
+
+  Examples in POLARIS:
+    while (rs.next()) {
+        // rs.next() moves to next DB row
+        // returns true  = there is a row, process it
+        // returns false = no more rows, loop ends
+        String name = rs.getString("name");
+        VBox card   = createFoodCard(name, ...);
+        foodCardContainer.getChildren().add(card);
+    }
+
+  ─────────────────────────────────────────────────────────────────────
+  for
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Repeats a block of code for each item in a collection
+    or array. Used to loop through route stops.
+
+  Examples in POLARIS:
+    for (String stop : stops) {
+        Label stopPill = new Label(stop.trim());
+        stopPill.getStyleClass().add("stop-pill");
+        stopsRow.getChildren().add(stopPill);
+    }
+
+  ─────────────────────────────────────────────────────────────────────
+  switch
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Checks a value against multiple cases and runs the
+    matching block. Cleaner than many if/else chains.
+
+  Examples in POLARIS:
+    switch (category) {
+        case "Fine Dining":   return "🥘";
+        case "Casual Dining": return "🍽️";
+        case "Street Food":   return "🍢";
+        default:              return "🐟";
+    }
+
+  ─────────────────────────────────────────────────────────────────────
+  try / catch
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    try  → runs code that might fail (DB operations, file loading)
+    catch → handles the error gracefully if something goes wrong
+            instead of crashing the whole app
+
+  Examples in POLARIS:
+    try {
+        db.connect();
+        ResultSet rs = db.query(sql);
+        while (rs.next()) { ... }
+        db.disconnect();
+    } catch (Exception e) {
+        System.out.println("❌ Error: " + e.getMessage());
+        e.printStackTrace();
+    }
+
+════════════════════════════════════════════════════════════════════════
+ SECTION 6 — JAVAFX UI METHODS
+════════════════════════════════════════════════════════════════════════
+
+  Methods used to build and control JavaFX UI elements in Java code.
+
+  ─────────────────────────────────────────────────────────────────────
+  getStyleClass().add("class-name")
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Adds a CSS class to a JavaFX element created in Java.
+    Same as styleClass="class-name" in FXML but used in Java.
+
+  Examples in POLARIS:
+    card.getStyleClass().add("food-card");
+    nameLabel.getStyleClass().add("card-name");
+    detailsBtn.getStyleClass().add("details-button");
+    accentBar.getStyleClass().add("accent-jeepney");
+
+  ─────────────────────────────────────────────────────────────────────
+  getStyleClass().setAll("class-name")
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    REPLACES all existing CSS classes on an element with a
+    new single class. Used for tab switching — removes the
+    old active/inactive class and sets the new one.
+
+  Difference from add():
+    add()    → adds a class without removing existing ones
+    setAll() → removes all existing classes, sets only this one
+
+  Examples in POLARIS:
+    tabAll.getStyleClass().setAll("tab-active");
+    tabJeepney.getStyleClass().setAll("tab-inactive");
+    tabTricycle.getStyleClass().setAll("tab-inactive");
+
+  ─────────────────────────────────────────────────────────────────────
+  getStylesheets().add(cssPath)
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Links the external CSS file to a JavaFX element created
+    in Java so that getStyleClass() classes actually work.
+    Elements created in Java do not automatically inherit
+    the screen's CSS — this must be added manually.
+
+  Examples in POLARIS:
+    card.getStylesheets().add(cssPath);
+    dateBox.getStylesheets().add(cssPath);
+    eventCard.getStylesheets().add(cssPath);
+
+  ─────────────────────────────────────────────────────────────────────
+  getChildren().add(element)
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Adds a JavaFX element as a child inside a container
+    like VBox, HBox, or GridPane.
+
+  Examples in POLARIS:
+    foodCardContainer.getChildren().add(card);
+    timelineContainer.getChildren().add(eventRow);
+    stopsRow.getChildren().add(stopPill);
+    cardBody.getChildren().add(routeBtn);
+
+  ─────────────────────────────────────────────────────────────────────
+  getChildren().clear()
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Removes all child elements from a container.
+    Called before loading new cards to prevent duplicates.
+
+  Examples in POLARIS:
+    foodCardContainer.getChildren().clear();
+    heritageCardContainer.getChildren().clear();
+    routeCardContainer.getChildren().clear();
+    timelineContainer.getChildren().clear();
+
+  ─────────────────────────────────────────────────────────────────────
+  setMaxWidth(Double.MAX_VALUE)
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Allows the element to stretch as wide as possible to
+    fill the available horizontal space in its container.
+
+  Examples in POLARIS:
+    card.setMaxWidth(Double.MAX_VALUE);
+    detailsBtn.setMaxWidth(Double.MAX_VALUE);
+    routeBtn.setMaxWidth(Double.MAX_VALUE);
+    triviaBtn.setMaxWidth(Double.MAX_VALUE);
+
+  ─────────────────────────────────────────────────────────────────────
+  setWrapText(true)
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Allows a Label's text to wrap to the next line when it
+    is too long to fit on one line.
+
+  Examples in POLARIS:
+    nameLabel.setWrapText(true);
+    descLabel.setWrapText(true);
+    pathLabel.setWrapText(true);
+    terminalLabel.setWrapText(true);
+
+  ─────────────────────────────────────────────────────────────────────
+  setPrefHeight(value)
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Sets the preferred height of an element in pixels.
+
+  Examples in POLARIS:
+    imageArea.setPrefHeight(160);  → food card image area height
+    imageArea.setPrefHeight(180);  → heritage card image area height
+    lineTop.setPrefHeight(20);     → timeline connector line height
+    accentBar.setPrefHeight(5);    → transport card accent bar height
+
+  ─────────────────────────────────────────────────────────────────────
+  setPrefWidth(value)
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Sets the preferred width of an element in pixels.
+
+  Examples in POLARIS:
+    dateBox.setPrefWidth(80);   → festival date box width
+    connector.setPrefWidth(40); → timeline connector width
+    lineTop.setPrefWidth(2);    → connector line thickness
+    comboBox.setPrefWidth(200); → category dropdown width
+
+  ─────────────────────────────────────────────────────────────────────
+  setText(value)
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Sets or updates the text shown on a Label.
+    Used to update labels dynamically after loading data.
+
+  Examples in POLARIS:
+    resultsLabel.setText("Showing 6 places in Dagupan City");
+    todayLabel.setText("📅 Today: Friday, March 20, 2026");
+    nextEventLabel.setText("⏳ Next Event in 21 days: ...");
+    statRestaurants.setText(r1.getInt("total") + "+");
+
+  ─────────────────────────────────────────────────────────────────────
+  getText() / getValue() / trim()
+  ─────────────────────────────────────────────────────────────────────
+  What they do:
+    getText()  → gets the current text from a TextField
+    getValue() → gets the selected value from a ComboBox
+    trim()     → removes leading and trailing spaces from a String
+
+  Examples in POLARIS:
+    String query    = searchInput.getText().trim();
+    String selected = categoryFilter.getValue();
+    String route    = clicked.getText();
+
+  ─────────────────────────────────────────────────────────────────────
+  setAlignment(Pos.value)
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Sets how child elements are aligned inside a container.
+
+  Values used in POLARIS:
+    Pos.CENTER         → centered horizontally and vertically
+    Pos.CENTER_LEFT    → centered vertically, left horizontally
+    Pos.BOTTOM_RIGHT   → bottom-right corner
+    Pos.BOTTOM_LEFT    → bottom-left corner
+    Pos.TOP_LEFT       → top-left corner
+
+  Examples in POLARIS:
+    titleRow.setAlignment(Pos.CENTER_LEFT);
+    dateBox.setAlignment(Pos.CENTER);
+    StackPane.setAlignment(priceTag, Pos.BOTTOM_RIGHT);
+    StackPane.setAlignment(overlayText, Pos.BOTTOM_LEFT);
+
+  ─────────────────────────────────────────────────────────────────────
+  HBox.setHgrow(element, Priority.ALWAYS)
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Makes an element inside an HBox stretch horizontally
+    to fill all remaining space. Same as HBox.hgrow="ALWAYS"
+    in FXML but used for elements created in Java.
+
+  Examples in POLARIS:
+    HBox.setHgrow(nameLabel, Priority.ALWAYS);
+    HBox.setHgrow(typeLabel, Priority.ALWAYS);
+    HBox.setHgrow(timeLabel, Priority.ALWAYS);
+    HBox.setHgrow(eventCard, Priority.ALWAYS);
+
+════════════════════════════════════════════════════════════════════════
+ SECTION 7 — GRIDPANE METHODS
+════════════════════════════════════════════════════════════════════════
+
+  Used to place cards in the correct column and row of the grid.
+
+  ─────────────────────────────────────────────────────────────────────
+  GridPane.setColumnIndex(element, column)
+  GridPane.setRowIndex(element, row)
+  ─────────────────────────────────────────────────────────────────────
+  What they do:
+    Place an element in a specific column and row of a GridPane.
+    Column and row both start counting from 0.
+
+  Examples in POLARIS:
+    GridPane.setColumnIndex(card, column);  → puts card in column 0,1,2
+    GridPane.setRowIndex(card, row);        → puts card in row 0,1,2...
+
+════════════════════════════════════════════════════════════════════════
+ SECTION 8 — DATABASE METHODS (DatabaseHelper)
+════════════════════════════════════════════════════════════════════════
+
+  ─────────────────────────────────────────────────────────────────────
+  db.connect()
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Opens the connection to polaris.db so queries can be run.
+    Must be called before db.query().
+
+  ─────────────────────────────────────────────────────────────────────
+  db.disconnect()
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Closes the connection to polaris.db after all queries are done.
+    Always call this after db.connect() to free memory.
+
+  ─────────────────────────────────────────────────────────────────────
+  db.query(String sql)
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Runs a SELECT SQL query on polaris.db and returns the
+    matching rows as a ResultSet object.
+
+  Examples in POLARIS:
+    ResultSet rs = db.query("SELECT * FROM food_places");
+    ResultSet rs = db.query("SELECT * FROM landmarks WHERE category = 'Nature'");
+    ResultSet rs = db.query("SELECT COUNT(*) AS total FROM routes");
+
+  ─────────────────────────────────────────────────────────────────────
+  rs.next()
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Moves to the next row in the ResultSet.
+    Returns true if a row exists, false if no more rows.
+    Always used inside a while loop.
+
+  ─────────────────────────────────────────────────────────────────────
+  rs.getString("columnName")
+  rs.getInt("columnName")
+  ─────────────────────────────────────────────────────────────────────
+  What they do:
+    Gets the value from the named column of the current row.
+    getString → for TEXT columns
+    getInt    → for INTEGER columns
+
+  Examples in POLARIS:
+    String name      = rs.getString("name");
+    String category  = rs.getString("category");
+    String location  = rs.getString("location");
+    int isHighlight  = rs.getInt("is_highlight");
+    int total        = rs.getInt("total");
+
+════════════════════════════════════════════════════════════════════════
+ SECTION 9 — NAVIGATION METHODS
+════════════════════════════════════════════════════════════════════════
+
+  ─────────────────────────────────────────────────────────────────────
+  FXMLLoader.load(url)
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Reads an FXML file and builds the screen layout from it.
+    Returns a Parent object that becomes the new scene content.
+
+  Example in POLARIS:
+    File file   = new File("src/fxml/home.fxml");
+    Parent root = FXMLLoader.load(file.toURI().toURL());
+
+  ─────────────────────────────────────────────────────────────────────
+  stage.setScene() / stage.setTitle() / stage.show()
+  ─────────────────────────────────────────────────────────────────────
+  What they do:
+    setScene() → replaces the current screen with a new one
+    setTitle() → changes the window title bar text
+    show()     → makes the window visible after changes
+
+  Example in POLARIS:
+    stage.setScene(new Scene(root, width, height));
+    stage.setTitle("POLARIS | Food Finder");
+    stage.show();
+
+  ─────────────────────────────────────────────────────────────────────
+  stage.isMaximized() / stage.getWidth() / stage.getHeight()
+  ─────────────────────────────────────────────────────────────────────
+  What they do:
+    Reads the current window state before switching screens
+    so the new screen loads at the same size.
+
+  Example in POLARIS:
+    boolean wasMaximized = stage.isMaximized();
+    double  currentWidth  = stage.getWidth();
+    double  currentHeight = stage.getHeight();
+
+════════════════════════════════════════════════════════════════════════
+ SECTION 10 — LOCALDATETIME METHODS
+════════════════════════════════════════════════════════════════════════
+
+  ─────────────────────────────────────────────────────────────────────
+  LocalDate.now()
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Gets today's date from the system clock.
+
+  Example in POLARIS:
+    LocalDate today = LocalDate.now();
+
+  ─────────────────────────────────────────────────────────────────────
+  DateTimeFormatter.ofPattern("pattern")
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Creates a formatter that converts a date into a
+    human-readable string using the given pattern.
+
+  Pattern letters:
+    EEEE → full day name     e.g. "Friday"
+    MMMM → full month name   e.g. "March"
+    dd   → day with zero     e.g. "05"
+    yyyy → 4-digit year      e.g. "2026"
+
+  Example in POLARIS:
+    DateTimeFormatter formatter =
+        DateTimeFormatter.ofPattern("EEEE, MMMM dd, yyyy");
+    String formatted = today.format(formatter);
+    → "Friday, March 20, 2026"
+
+  ─────────────────────────────────────────────────────────────────────
+  today.until(eventDate, ChronoUnit.DAYS)
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Calculates the number of days between today and an event date.
+    Returns a long (large number).
+
+  Example in POLARIS:
+    long daysUntil = today.until(eventDate, ChronoUnit.DAYS);
+    → 21 (days until the event)
+
+  ─────────────────────────────────────────────────────────────────────
+  LocalDate.of(year, month, day)
+  ─────────────────────────────────────────────────────────────────────
+  What it does:
+    Creates a specific date from year, month, and day numbers.
+
+  Example in POLARIS:
+    LocalDate eventDate = LocalDate.of(2026, 4, 10);
+    → April 10, 2026
+
+════════════════════════════════════════════════════════════════════════
+ SECTION 11 — STRING METHODS
+════════════════════════════════════════════════════════════════════════
+
+  ─────────────────────────────────────────────────────────────────────
+  .trim()
+  ─────────────────────────────────────────────────────────────────────
+  Removes spaces from the start and end of a String.
+  Example:  "  Bangus  ".trim() → "Bangus"
+
+  ─────────────────────────────────────────────────────────────────────
+  .isEmpty()
+  ─────────────────────────────────────────────────────────────────────
+  Returns true if the String has no characters.
+  Example:  "".isEmpty() → true
+
+  ─────────────────────────────────────────────────────────────────────
+  .equals("value")
+  ─────────────────────────────────────────────────────────────────────
+  Compares two Strings for exact equality.
+  Example:  category.equals("Fine Dining") → true or false
+
+  ─────────────────────────────────────────────────────────────────────
+  .contains("text")
+  ─────────────────────────────────────────────────────────────────────
+  Returns true if the String contains the given text anywhere.
+  Example:  name.contains("Opening") → true
+
+  ─────────────────────────────────────────────────────────────────────
+  .split("separator")
+  ─────────────────────────────────────────────────────────────────────
+  Splits a String into an array using the given separator.
+  Example:  "Del Pilar,Perez Blvd,Bonuan".split(",")
+            → ["Del Pilar", "Perez Blvd", "Bonuan"]
+
+  ─────────────────────────────────────────────────────────────────────
+  .replace("old", "new")
+  ─────────────────────────────────────────────────────────────────────
+  Replaces all occurrences of a text with another text.
+  Example:  path_in.replace(",", " → ")
+            → "Del Pilar → Perez Blvd → Bonuan"
+
+  ─────────────────────────────────────────────────────────────────────
+  .toUpperCase()
+  ─────────────────────────────────────────────────────────────────────
+  Converts all characters to uppercase.
+  Example:  "April".toUpperCase() → "APRIL"
+
+  ─────────────────────────────────────────────────────────────────────
+  .substring(start, end)
+  ─────────────────────────────────────────────────────────────────────
+  Extracts part of a String from start to end index.
+  Example:  "April".toUpperCase().substring(0, 3) → "APR"
+
+  ─────────────────────────────────────────────────────────────────────
+  Integer.parseInt("text")
+  ─────────────────────────────────────────────────────────────────────
+  Converts a String number into an actual int.
+  Example:  Integer.parseInt("10") → 10
+
+════════════════════════════════════════════════════════════════════════
+ QUICK REFERENCE TABLE
+════════════════════════════════════════════════════════════════════════
+
+  Keyword / Method                    What it does
+  ──────────────────────────────────────────────────────────────────────
+  @FXML                               Links Java variable/method to FXML
+  public                              Accessible from any class
+  private                             Accessible only inside own class
+  static                              Belongs to the class not the object
+  final                               Value cannot be changed
+  new                                 Creates a new object instance
+  void                                Method returns no value
+  return                              Exits method and sends back a value
+  this                                Refers to the current class object
+  if / else                           Runs code based on a condition
+  while (rs.next())                   Loops through all database rows
+  for (item : list)                   Loops through each item in a list
+  switch / case / default             Matches a value to multiple options
+  try / catch                         Handles errors without crashing
+  getStyleClass().add()               Adds CSS class to Java element
+  getStyleClass().setAll()            Replaces all CSS classes on element
+  getStylesheets().add()              Links CSS file to Java element
+  getChildren().add()                 Adds element into a container
+  getChildren().clear()               Removes all elements from container
+  setMaxWidth(Double.MAX_VALUE)       Stretches element to full width
+  setWrapText(true)                   Allows label text to wrap
+  setText()                           Updates label text dynamically
+  getText() / getValue()              Reads text from TextField/ComboBox
+  trim()                              Removes spaces from String ends
+  isEmpty()                           Checks if String has no content
+  equals()                            Compares two Strings exactly
+  contains()                          Checks if String contains text
+  split()                             Splits String into an array
+  replace()                           Replaces text inside a String
+  GridPane.setColumnIndex()           Places element in grid column
+  GridPane.setRowIndex()              Places element in grid row
+  HBox.setHgrow(Priority.ALWAYS)      Stretches element horizontally
+  db.connect()                        Opens database connection
+  db.disconnect()                     Closes database connection
+  db.query(sql)                       Runs SELECT query on database
+  rs.next()                           Moves to next database row
+  rs.getString() / rs.getInt()        Gets value from current row column
+  LocalDate.now()                     Gets today's date
+  DateTimeFormatter.ofPattern()       Formats date to readable text
+  today.until(date, ChronoUnit.DAYS)  Counts days between two dates
+  FXMLLoader.load()                   Loads FXML file into a screen
+  stage.setScene()                    Switches to a new screen
+  stage.isMaximized()                 Checks if window is maximized
+
+════════════════════════════════════════════════════════════════════════
+                    END OF JAVA REFERENCE GUIDE
+════════════════════════════════════════════════════════════════════════

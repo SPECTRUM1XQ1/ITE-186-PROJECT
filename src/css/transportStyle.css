@@ -1,0 +1,366 @@
+/* =====================================================
+   transportStyle.css
+   Styles for transportGuide.fxml
+===================================================== */
+
+/* =====================================================
+   ROOT
+===================================================== */
+.root {
+    -fx-background-color: #f4f7fb;
+}
+
+/* =====================================================
+   SIDEBAR — same across all pages
+===================================================== */
+.sidebar {
+    -fx-background-color: #002855;
+    -fx-padding: 30 16 30 16;
+}
+
+.logo-icon {
+    -fx-background-color: #f5a623;
+    -fx-background-radius: 10;
+    -fx-font-size: 18px;
+    -fx-padding: 8 10 8 10;
+}
+
+.logo-name {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.logo-subtitle {
+    -fx-text-fill: rgba(255,255,255,0.45);
+    -fx-font-size: 9px;
+}
+
+.nav-label {
+    -fx-text-fill: rgba(255,255,255,0.35);
+    -fx-font-size: 9px;
+    -fx-padding: 0 0 6 12;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(255,255,255,0.65);
+    -fx-font-size: 13px;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14 10 14;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(255,255,255,0.09);
+    -fx-text-fill: white;
+}
+
+.nav-button-active {
+    -fx-background-color: rgba(255,255,255,0.13);
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14 10 14;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.about-badge {
+    -fx-background-color: rgba(255,255,255,0.05);
+    -fx-background-radius: 8;
+    -fx-padding: 12 14 12 14;
+}
+
+.about-us {
+    -fx-text-fill: rgba(255,255,255,0.4);
+    -fx-font-size: 11px;
+}
+
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
+.content-area {
+    -fx-background-color: #f4f7fb;
+}
+
+.page-header {
+    -fx-padding: 36 44 0 44;
+    -fx-spacing: 4;
+}
+
+/* =====================================================
+   BREADCRUMB
+===================================================== */
+.breadcrumb-link {
+    -fx-text-fill: #0056b3;
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+}
+
+.breadcrumb-sep {
+    -fx-text-fill: #6b7a8d;
+    -fx-font-size: 11px;
+}
+
+.breadcrumb-current {
+    -fx-text-fill: #6b7a8d;
+    -fx-font-size: 11px;
+}
+
+/* =====================================================
+   PAGE TITLE
+===================================================== */
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #002855;
+}
+
+.page-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6b7a8d;
+}
+
+/* =====================================================
+   SEARCH & FILTER BOX
+===================================================== */
+.search-box {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 20 22 20 22;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);
+    -fx-spacing: 14;
+}
+
+.search-input {
+    -fx-background-color: #fdfdfd;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 13px;
+}
+
+.search-input:focused {
+    -fx-border-color: #0056b3;
+}
+
+.chip-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #6b7a8d;
+    -fx-font-weight: bold;
+}
+
+/* Route chip buttons */
+.filter-frequent-route-active {
+    -fx-background-color: #0056b3;
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-border-color: transparent;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+/* Inactive filter chip — grey */
+.filter-frequent-route-inactive {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #1a2a3a;
+    -fx-background-radius: 20;
+    -fx-border-color: transparent;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.filter-transport:hover {
+    -fx-background-color: #0056b3;
+    -fx-text-fill: white;
+}
+
+/* =====================================================
+   TYPE TABS — All / Jeepney / Tricycle
+===================================================== */
+.tabs-bar {
+    -fx-padding: 20 44 0 44;
+    -fx-spacing: 10;
+}
+
+/* Active Vehicle — blue filled */
+.filter-transport-active, 
+.filter-frequent-route-active  {
+    -fx-background-color: #0056b3;
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-border-color: #0056b3;
+    -fx-border-radius: 20;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 20 8 20;
+    -fx-cursor: hand;
+}
+
+/* Inactive Vehicle — white outlined */
+.filter-transport-inactive, 
+.filter-frequent-route-inactive {
+    -fx-background-color: white;
+    -fx-text-fill: #6b7a8d;
+    -fx-background-radius: 20;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 20;
+    -fx-font-size: 12px;
+    -fx-padding: 8 20 8 20;
+    -fx-cursor: hand;
+}
+
+.filter-transport-inactive:hover, 
+.filter-frequent-route-inactive:hover {
+    -fx-background-color: #0056b3;
+    -fx-text-fill: white;
+    -fx-border-color: #0056b3;
+}
+
+/* =====================================================
+   RESULTS LABEL
+===================================================== */
+.results-bar {
+    -fx-padding: 14 44 10 44;
+}
+
+.results-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6b7a8d;
+}
+
+/* =====================================================
+   SCROLL PANE
+===================================================== */
+.cards-scroll {
+    -fx-background: #f4f7fb;
+    -fx-background-color: #f4f7fb;
+    -fx-border-color: transparent;
+    -fx-padding: 0 44 0 44;
+}
+
+/* =====================================================
+   ROUTE CARDS
+===================================================== */
+.route-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);
+}
+
+.route-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 15, 0, 0, 4);
+    -fx-border-color: #0056b3;
+}
+
+/* Top accent bars */
+.accent-jeepney {
+    -fx-background-color: #0056b3;
+    -fx-background-radius: 16 16 0 0;
+}
+
+.accent-tricycle {
+    -fx-background-color: #2e7d32;
+    -fx-background-radius: 16 16 0 0;
+}
+
+/* Card content padding */
+.card-body {
+    -fx-padding: 18;
+    -fx-spacing: 10;
+}
+
+/* Transport type icon background */
+.icon-jeepney {
+    -fx-background-color: #e3f2fd;
+    -fx-background-radius: 9;
+    -fx-font-size: 16px;
+    -fx-padding: 6 8 6 8;
+}
+
+.icon-tricycle {
+    -fx-background-color: #e8f5e9;
+    -fx-background-radius: 9;
+    -fx-font-size: 16px;
+    -fx-padding: 6 8 6 8;
+}
+
+/* "PUBLIC JEEPNEY" / "TRICYCLE" label */
+.type-label {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6b7a8d;
+}
+
+/* Fare label — green */
+.fare-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e7d32;
+}
+
+/* Route title e.g. "Dagupan → Tondaligan" */
+.route-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #002855;
+}
+
+/* Route path text */
+.route-path {
+    -fx-font-size: 11px;
+    -fx-text-fill: #6b7a8d;
+}
+
+/* Terminal info box — yellow */
+.terminal-box {
+    -fx-background-color: #fffbeb;
+    -fx-border-color: #fde68a;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12 10 12;
+    -fx-spacing: 4;
+}
+
+.terminal-text {
+    -fx-font-size: 11px;
+    -fx-text-fill: #92400e;
+}
+
+/* Stop pills */
+.stop-pill {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 12;
+    -fx-font-size: 10px;
+    -fx-padding: 4 8 4 8;
+}
+
+/* View Route button */
+.route-button {
+    -fx-background-color: #002855;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 0 10 0;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.route-button:hover {
+    -fx-background-color: #0056b3;
+}

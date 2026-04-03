@@ -1,0 +1,428 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║            POLARIS — FXML ATTRIBUTES REFERENCE GUIDE                ║
+║         "What each attribute is, does, and connects to"             ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+  An ATTRIBUTE is a property written inside an XML/FXML tag
+  that gives that element a specific identity, behavior, or appearance.
+
+  Example:
+  <Button fx:id="btnHome"
+  ─────── ──────────────────
+     ↑          ↑
+   tag       attribute
+
+════════════════════════════════════════════════════════════════════════
+ 1. fx:id
+════════════════════════════════════════════════════════════════════════
+
+  What it is:
+    The unique name/identifier given to an FXML element so that
+    Java can find and control it in the controller file.
+
+  What it does:
+    Links the FXML element to a Java variable using @FXML.
+    Without fx:id, Java cannot see or modify the element.
+
+  Rule:
+    The fx:id value in FXML must EXACTLY match the variable
+    name in the controller with @FXML annotation.
+
+  Syntax:
+    FXML:       fx:id="btnHome"
+    Controller: @FXML private Button btnHome;
+
+  Used on:
+    Buttons, Labels, TextFields, GridPanes, VBoxes, ComboBoxes
+
+  Examples:
+    fx:id="btnHome"              → sidebar Home button
+    fx:id="btnFood"              → sidebar Food Finder button
+    fx:id="btnHeritage"          → sidebar Heritage Viewer button
+    fx:id="btnTransport"         → sidebar Transport Guide button
+    fx:id="btnFestival"          → sidebar Festival Calendar button
+    fx:id="searchInput"          → search text field
+    fx:id="categoryFilter"       → food category dropdown
+    fx:id="resultsLabel"         → "Showing X places" label
+    fx:id="foodCardContainer"    → GridPane holding food cards
+    fx:id="heritageCardContainer"→ GridPane holding heritage cards
+    fx:id="routeCardContainer"   → GridPane holding route cards
+    fx:id="timelineContainer"    → VBox holding festival events
+    fx:id="tabAll"               → All Routes/Events tab button
+    fx:id="tabJeepney"           → Jeepney tab button
+    fx:id="tabTricycle"          → Tricycle tab button
+    fx:id="tabApril"             → April tab button
+    fx:id="tabMay"               → May tab button
+    fx:id="tabMain"              → Main Events tab button
+    fx:id="todayLabel"           → shows today's date
+    fx:id="nextEventLabel"       → shows next upcoming event
+    fx:id="statRestaurants"      → restaurant count on home
+    fx:id="statLandmarks"        → landmark count on home
+    fx:id="statRoutes"           → route count on home
+    fx:id="statEvents"           → event count on home
+    fx:id="heroSearch"           → search input on home screen
+
+════════════════════════════════════════════════════════════════════════
+ 2. styleClass
+════════════════════════════════════════════════════════════════════════
+
+  What it is:
+    The CSS class name applied to an FXML element.
+    Same concept as class="..." in HTML.
+
+  What it does:
+    Tells JavaFX which CSS rules to apply to this element.
+    The class name in FXML must match a .class-name { } block
+    in the linked CSS file.
+
+  Rule:
+    styleClass in FXML  →  .styleClass in CSS file
+    styleClass="sidebar" → .sidebar { -fx-background-color: #002855; }
+
+  Syntax:
+    FXML: styleClass="class-name"
+    CSS:  .class-name { -fx-property: value; }
+
+  Used on:
+    Any element that needs visual styling
+
+  Examples in POLARIS — Shared across all screens:
+    styleClass="sidebar"          → dark navy sidebar VBox
+    styleClass="logo-icon"        → gold fish emoji background
+    styleClass="logo-name"        → white POLARIS text
+    styleClass="logo-subtitle"    → faded CITY GUIDE text
+    styleClass="nav-label"        → faded MAIN MENU label
+    styleClass="nav-button"       → inactive sidebar button
+    styleClass="nav-button-active"→ highlighted active page button
+    styleClass="offline-badge"    → offline indicator at bottom
+    styleClass="offline-text"     → faded offline label text
+    styleClass="content-area"     → main content background
+    styleClass="page-header"      → header padding wrapper
+    styleClass="breadcrumb-link"  → clickable Home link in breadcrumb
+    styleClass="breadcrumb-sep"   → › separator in breadcrumb
+    styleClass="breadcrumb-current"→ current page name in breadcrumb
+    styleClass="page-title"       → large bold page heading
+    styleClass="page-subtitle"    → smaller grey description text
+    styleClass="search-box"       → white search container card
+    styleClass="search-input"     → text field inside search box
+    styleClass="results-bar"      → HBox wrapping the results label
+    styleClass="results-label"    → "Showing X places" grey text
+    styleClass="cards-scroll"     → ScrollPane wrapper for cards
+
+  Home screen:
+    styleClass="hero-section"     → full width hero banner
+    styleClass="hero-badge"       → small POLARIS fish label
+    styleClass="hero-title"       → large hero heading
+    styleClass="hero-subtitle"    → hero description text
+    styleClass="hero-search-box"  → hero search HBox wrapper
+    styleClass="hero-search-input"→ hero text field
+    styleClass="hero-search-button"→ hero search button
+    styleClass="stats-bar"        → row of 4 stat boxes
+    styleClass="stat-item"        → individual stat box
+    styleClass="stat-item-last"   → last stat box (no right border)
+    styleClass="stat-value"       → large number e.g. "6+"
+    styleClass="stat-label"       → small label e.g. "RESTAURANTS"
+    styleClass="section-title"    → "Explore Dagupan City" heading
+    styleClass="section-subtitle" → section description text
+    styleClass="nav-card"         → clickable feature card
+    styleClass="icon-blue"        → blue emoji on food card
+    styleClass="icon-silver"      → silver emoji on heritage card
+    styleClass="icon-green"       → green emoji on transport card
+    styleClass="icon-gold"        → gold emoji on festival card
+    styleClass="card-title"       → card feature name text
+    styleClass="card-description" → card short description text
+    styleClass="card-footer"      → bottom row of feature card
+    styleClass="accent-blue"      → blue "Explore →" text
+    styleClass="accent-silver"    → silver "Explore →" text
+    styleClass="accent-green"     → green "Explore →" text
+    styleClass="accent-gold"      → gold "Explore →" text
+
+  Food Finder screen:
+    styleClass="chip-label"       → "Suggested Areas:" label
+    styleClass="area-chip"        → area filter button chip
+    styleClass="category-dropdown"→ category ComboBox
+    styleClass="food-card"        → full food card VBox
+    styleClass="card-image-blue"  → blue image area (Public Market)
+    styleClass="card-image-green" → green image area (Casual Dining)
+    styleClass="card-image-gold"  → gold image area (Fine Dining)
+    styleClass="card-image-grey"  → grey image area (Street Food)
+    styleClass="card-emoji"       → large emoji on card image
+    styleClass="price-tag"        → price overlay bottom-right
+    styleClass="card-info"        → card body VBox
+    styleClass="card-name"        → place name label
+    styleClass="card-meta"        → location, specialty, hours text
+    styleClass="pill-blue"        → blue category pill
+    styleClass="pill-green"       → green category pill
+    styleClass="pill-gold"        → gold category pill
+    styleClass="pill-grey"        → grey category pill
+    styleClass="details-button"   → View Details button
+
+  Heritage Viewer screen:
+    styleClass="filter-chip-active"→ active blue category chip
+    styleClass="filter-chip"       → inactive grey category chip
+    styleClass="heritage-card"     → full heritage card VBox
+    styleClass="card-image-ocean"  → dark blue gradient (Nature)
+    styleClass="card-image-purple" → purple gradient (Religious)
+    styleClass="card-image-forest" → dark green gradient (WWII)
+    styleClass="card-image-navy"   → navy gradient (Monuments)
+    styleClass="card-category-tag" → gold uppercase category text
+    styleClass="card-landmark-name"→ white bold name on image
+    styleClass="card-overlay"      → bottom-left text on image
+    styleClass="card-description"  → landmark description text
+    styleClass="card-meta-section" → divider + location/history row
+    styleClass="card-meta"         → location and history text
+    styleClass="trivia-button"     → gold Read Full Trivia button
+
+  Transport Guide screen:
+    styleClass="tabs-bar"          → HBox holding tab buttons
+    styleClass="tab-active"        → active blue filled tab
+    styleClass="tab-inactive"      → inactive white outlined tab
+    styleClass="route-chip"        → blue frequent route chip
+    styleClass="route-card"        → full route card VBox
+    styleClass="accent-jeepney"    → blue top accent bar
+    styleClass="accent-tricycle"   → green top accent bar
+    styleClass="card-body"         → card content VBox
+    styleClass="icon-jeepney"      → blue icon background
+    styleClass="icon-tricycle"     → green icon background
+    styleClass="type-label"        → PUBLIC JEEPNEY or TRICYCLE text
+    styleClass="fare-label"        → green fare price text
+    styleClass="route-title"       → "Dagupan → Destination" text
+    styleClass="route-path"        → stop path text with arrows
+    styleClass="terminal-box"      → yellow terminal info box
+    styleClass="terminal-text"     → text inside terminal box
+    styleClass="stop-pill"         → grey individual stop label
+    styleClass="route-button"      → dark View Route Map button
+
+  Festival Calendar screen:
+    styleClass="header-row"        → HBox wrapping header + stats
+    styleClass="stat-box"          → individual festival stat box
+    styleClass="stat-value"        → large stat number or text
+    styleClass="stat-label"        → small label below stat value
+    styleClass="timeline-scroll"   → ScrollPane for event timeline
+    styleClass="timeline-container"→ VBox holding all event rows
+    styleClass="date-box"          → white date card on the left
+    styleClass="date-day-normal"   → blue day number
+    styleClass="date-day-highlight"→ red day number for special events
+    styleClass="date-month"        → grey month text e.g. APR
+    styleClass="timeline-line"     → grey vertical connector line
+    styleClass="timeline-dot-normal"   → blue dot on timeline
+    styleClass="timeline-dot-highlight"→ red dot for special events
+    styleClass="event-card"        → normal white event card
+    styleClass="event-card-highlight"  → red border special event card
+    styleClass="event-title"       → bold event name text
+    styleClass="event-location"    → event location text
+    styleClass="event-description" → event description paragraph
+    styleClass="event-time"        → event time text
+    styleClass="pill-red"          → red World Record pill
+    styleClass="calendar-button"   → outlined blue Add to Calendar
+    styleClass="map-button"        → red filled View Map button
+
+════════════════════════════════════════════════════════════════════════
+ 3. onAction
+════════════════════════════════════════════════════════════════════════
+
+  What it is:
+    The method to call in the controller when a Button is clicked.
+
+  What it does:
+    Triggers a Java method in the controller when the user
+    clicks the button. The # symbol means "look in the controller."
+
+  Rule:
+    The method name after # must exist in the controller
+    with the @FXML annotation.
+
+  Syntax:
+    FXML:       onAction="#methodName"
+    Controller: @FXML private void methodName() { }
+                @FXML private void methodName(ActionEvent e) { }
+
+  Used on:
+    Button elements only
+
+  Examples:
+    onAction="#goHome"              → navigate to Home screen
+    onAction="#goFoodFinder"        → navigate to Food Finder
+    onAction="#goHeritage"          → navigate to Heritage Viewer
+    onAction="#goTransport"         → navigate to Transport Guide
+    onAction="#goFestival"          → navigate to Festival Calendar
+    onAction="#handleSearch"        → triggers search on button click
+    onAction="#handleCategoryFilter"→ filters food by category
+    onAction="#filterByArea"        → filters food by area chip
+    onAction="#filterByCategory"    → filters heritage by category
+    onAction="#filterByRoute"       → filters routes by chip
+    onAction="#filterAll"           → shows all routes or events
+    onAction="#filterJeepney"       → shows Jeepney routes only
+    onAction="#filterTricycle"      → shows Tricycle routes only
+    onAction="#filterApril"         → shows April events only
+    onAction="#filterMay"           → shows May events only
+    onAction="#filterMain"          → shows Main Events only
+
+════════════════════════════════════════════════════════════════════════
+ 4. onMouseClicked
+════════════════════════════════════════════════════════════════════════
+
+  What it is:
+    The method to call in the controller when ANY element is clicked.
+
+  What it does:
+    Same purpose as onAction but works on ANY element, not just
+    Buttons. Used on Labels and other non-button elements.
+
+  Difference from onAction:
+    onAction     → works ONLY on Buttons and ComboBoxes
+    onMouseClicked → works on ANY element (Label, VBox, HBox, etc.)
+
+  Syntax:
+    FXML:       onMouseClicked="#methodName"
+    Controller: @FXML private void methodName() { }
+
+  Used on:
+    Labels, VBoxes, HBoxes, StackPanes — anything that is not a Button
+
+  Examples:
+    onMouseClicked="#goHome"      → clicking the "🏠 Home" breadcrumb label
+    onMouseClicked="#goFoodFinder"→ clicking a feature card VBox
+    onMouseClicked="#goHeritage"  → clicking a feature card VBox
+    onMouseClicked="#goTransport" → clicking a feature card VBox
+    onMouseClicked="#goFestival"  → clicking a feature card VBox
+
+════════════════════════════════════════════════════════════════════════
+ 5. onKeyReleased
+════════════════════════════════════════════════════════════════════════
+
+  What it is:
+    The method to call every time the user releases a key
+    while typing in a TextField.
+
+  What it does:
+    Fires the connected method after every single keystroke.
+    This is what makes the search feel "live" — it filters
+    cards as the user types without needing to press Enter.
+
+  Difference from onAction:
+    onAction     → fires when user presses Enter or clicks Search button
+    onKeyReleased→ fires after EVERY key typed — live/instant response
+
+  Syntax:
+    FXML:       onKeyReleased="#methodName"
+    Controller: @FXML private void methodName() { }
+
+  Used on:
+    TextField elements only
+
+  Examples:
+    onKeyReleased="#handleSearch"  → used on all search input fields
+                                    triggers database query on every
+                                    keystroke to filter cards live
+
+════════════════════════════════════════════════════════════════════════
+ 6. fx:controller
+════════════════════════════════════════════════════════════════════════
+
+  What it is:
+    Declares which Java controller class controls this FXML file.
+
+  What it does:
+    Connects the FXML layout file to its Java controller so that
+    all @FXML variables and methods in the controller are linked
+    to the elements in this FXML file.
+
+  Rule:
+    Only ONE controller per FXML file.
+    The class name must exactly match the Java file name.
+
+  Syntax:
+    FXML: fx:controller="controllerClassName"
+    Java: public class controllerClassName { }
+
+  Examples:
+    fx:controller="homeController"        → home.fxml
+    fx:controller="foodFinderController"  → foodFinder.fxml
+    fx:controller="heritageController"    → heritageView.fxml
+    fx:controller="transController"       → transportGuide.fxml
+    fx:controller="festivalController"    → festivalCalendar.fxml
+
+════════════════════════════════════════════════════════════════════════
+ 7. stylesheets
+════════════════════════════════════════════════════════════════════════
+
+  What it is:
+    Links an external CSS file to this FXML screen.
+
+  What it does:
+    Loads the CSS file so all styleClass values in this FXML
+    file can be matched to their CSS rules. Without this,
+    styleClass attributes have no effect.
+
+  Rule:
+    The @ symbol means "relative to this FXML file location."
+    Path goes up one folder (../) then into css/ folder.
+
+  Syntax:
+    stylesheets="@../css/fileName.css"
+
+  Examples:
+    stylesheets="@../css/homeStyle.css"        → home.fxml
+    stylesheets="@../css/foodFinderStyle.css"  → foodFinder.fxml
+    stylesheets="@../css/heritageStyle.css"    → heritageView.fxml
+    stylesheets="@../css/transportStyle.css"   → transportGuide.fxml
+    stylesheets="@../css/festivalStyle.css"    → festivalCalendar.fxml
+
+════════════════════════════════════════════════════════════════════════
+ 8. HBox.hgrow and VBox.vgrow
+════════════════════════════════════════════════════════════════════════
+
+  What it is:
+    Layout growth attributes that control how an element
+    stretches to fill available space.
+
+  What it does:
+    HBox.hgrow="ALWAYS" → element stretches horizontally to fill
+                           all remaining width in its parent HBox
+    VBox.vgrow="ALWAYS" → element stretches vertically to fill
+                           all remaining height in its parent VBox
+
+  Syntax:
+    HBox.hgrow="ALWAYS"
+    VBox.vgrow="ALWAYS"
+
+  Examples:
+    HBox.hgrow="ALWAYS" on TextField  → search input fills full width
+    HBox.hgrow="ALWAYS" on Label      → label pushes pill to the right
+    HBox.hgrow="ALWAYS" on VBox cards → feature cards share equal width
+    VBox.vgrow="ALWAYS" on ScrollPane → scroll area fills remaining height
+
+════════════════════════════════════════════════════════════════════════
+ QUICK REFERENCE TABLE
+════════════════════════════════════════════════════════════════════════
+
+  Attribute          Used On          What it does
+  ─────────────────────────────────────────────────────────────────────
+  fx:id              Any element      Names the element so Java can
+                                      find and control it with @FXML
+
+  styleClass         Any element      Applies CSS rules from the
+                                      linked external CSS file
+
+  onAction           Button           Calls a Java method when
+                     ComboBox         the button is clicked
+
+  onMouseClicked     Any element      Calls a Java method when
+                                      any element is clicked
+
+  onKeyReleased      TextField        Calls a Java method after
+                                      every key typed — live search
+
+  fx:controller      BorderPane       Links the FXML file to its
+                     (root element)   Java controller class
+
+  stylesheets        BorderPane       Links the external CSS file
+                     (root element)   to this FXML screen
+
+  HBox.hgrow         Child of HBox    Stretches element horizontally
+  VBox.vgrow         Child of VBox    Stretches element vertically
+
+════════════════════════════════════════════════════════════════════════
+                      END OF ATTRIBUTES REFERENCE
+════════════════════════════════════════════════════════════════════════

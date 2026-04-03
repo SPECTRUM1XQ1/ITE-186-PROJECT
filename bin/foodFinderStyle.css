@@ -1,0 +1,355 @@
+/* =====================================================
+   foodFinderStyle.css
+   Styles for foodFinder.fxml
+
+   Shared classes (same as homeStyle.css):
+   .sidebar, .nav-button, .nav-button-active,
+   .offline-badge, .About Us, .logo-icon,
+   .logo-name, .logo-subtitle, .nav-label
+
+   New classes specific to Food Finder:
+   .page-header, .breadcrumb-link, .breadcrumb-sep,
+   .breadcrumb-current, .page-title, .page-subtitle,
+   .search-box, .search-input, .category-dropdown,
+   .chip-label, .area-chip, .results-label,
+   .food-card, .card-image-*, .price-tag,
+   .card-info, .card-name, .category-pill-*,
+   .card-meta, .details-button
+===================================================== */
+
+/* =====================================================
+   ROOT
+===================================================== */
+.root {
+    -fx-background-color: #f4f7fb;
+}
+
+/* =====================================================
+   SIDEBAR — same as homeStyle.css
+===================================================== */
+.sidebar {
+    -fx-background-color: #002855;
+    -fx-padding: 30 16 30 16;
+}
+
+.logo-icon {
+    -fx-background-color: #f5a623;
+    -fx-background-radius: 10;
+    -fx-font-size: 18px;
+    -fx-padding: 8 10 8 10;
+}
+
+.logo-name {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.logo-subtitle {
+    -fx-text-fill: rgba(255,255,255,0.45);
+    -fx-font-size: 9px;
+}
+
+.nav-label {
+    -fx-text-fill: rgba(255,255,255,0.35);
+    -fx-font-size: 9px;
+    -fx-padding: 0 0 6 12;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(255,255,255,0.65);
+    -fx-font-size: 13px;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14 10 14;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(255,255,255,0.09);
+    -fx-text-fill: white;
+}
+
+.nav-button-active {
+    -fx-background-color: rgba(255,255,255,0.13);
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14 10 14;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.about-badge {
+    -fx-background-color: rgba(255,255,255,0.05);
+    -fx-background-radius: 8;
+    -fx-padding: 12 14 12 14;
+}
+
+.about-us {
+    -fx-text-fill: rgba(255,255,255,0.4);
+    -fx-font-size: 11px;
+}
+
+/* =====================================================
+   MAIN CONTENT AREA
+===================================================== */
+.content-area {
+    -fx-background-color: #f4f7fb;
+}
+
+.page-header {
+    -fx-padding: 36 44 0 44;
+    -fx-spacing: 4;
+}
+
+/* =====================================================
+   BREADCRUMB
+   Home > Food Finder
+===================================================== */
+.breadcrumb-link {
+    -fx-text-fill: #0056b3;
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+}
+
+.breadcrumb-sep {
+    -fx-text-fill: #6b7a8d;
+    -fx-font-size: 11px;
+}
+
+.breadcrumb-current {
+    -fx-text-fill: #6b7a8d;
+    -fx-font-size: 11px;
+}
+
+/* =====================================================
+   PAGE TITLE
+===================================================== */
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #002855;
+}
+
+.page-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6b7a8d;
+}
+
+/* =====================================================
+   SEARCH & FILTER BOX
+===================================================== */
+.search-box {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 20 22 20 22;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);
+    -fx-spacing: 14;
+}
+
+.search-input {
+    -fx-background-color: #fdfdfd;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 13px;
+}
+
+.search-input:focused {
+    -fx-border-color: #0056b3;
+}
+
+.category-dropdown {
+    -fx-alignment: CENTER;
+    -fx-background-color: #fdfdfd;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+    -fx-padding: 8 0 8 0;
+    -fx-background-radius: 8;
+    -fx-font-size: 13px;
+}
+
+.category-dropdown .label {
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+}
+
+.chip-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #6b7a8d;
+    -fx-font-weight: bold;
+}
+
+/* Area filter chip buttons */
+.filter-heritage-active {
+    -fx-background-color: #0056b3;
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-border-color: #0056b3;
+    -fx-border-radius: 20;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 18 8 18;
+    -fx-cursor: hand;
+}
+
+.filter-heritage-inactive {
+    -fx-background-color: white;
+    -fx-text-fill: #6b7a8d;
+    -fx-background-radius: 20;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 20;
+    -fx-font-size: 12px;
+    -fx-padding: 8 18 8 18;
+    -fx-cursor: hand;
+}
+
+.filter-heritage-inactive:hover {
+    -fx-background-color: #0056b3;
+    -fx-text-fill: white;
+    -fx-border-color: #0056b3;
+}
+
+/* =====================================================
+   RESULTS LABEL
+===================================================== */
+.results-bar {
+    -fx-padding: 20 44 10 44;
+}
+
+.results-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6b7a8d;
+}
+
+/* =====================================================
+   SCROLL PANE
+===================================================== */
+.cards-scroll {
+    -fx-background: #f4f7fb;
+    -fx-background-color: #f4f7fb;
+    -fx-border-color: transparent;
+    -fx-padding: 0 44 0 44;
+}
+
+/* =====================================================
+   FOOD CARDS
+===================================================== */
+.food-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);
+    -fx-cursor: hand;
+}
+
+.food-card:hover {
+    -fx-border-color: #0056b3;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 15, 0, 0, 4);
+}
+
+/* Card image area backgrounds — one per category */
+.card-image-blue   { -fx-background-color: #e3f2fd; -fx-background-radius: 16 16 0 0; }
+.card-image-green  { -fx-background-color: #e8f5e9; -fx-background-radius: 16 16 0 0; }
+.card-image-gold   { -fx-background-color: #fff8e1; -fx-background-radius: 16 16 0 0; }
+.card-image-grey   { -fx-background-color: #f5f5f5; -fx-background-radius: 16 16 0 0; }
+
+.card-emoji {
+    -fx-font-size: 48px;
+}
+
+/* Price tag overlaid on image */
+.price-tag {
+    -fx-background-color: rgba(0,0,0,0.65);
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 10 4 10;
+    -fx-translate-x: -10;
+    -fx-translate-y: -10;
+}
+
+/* Card info section */
+.card-info {
+    -fx-padding: 16;
+    -fx-spacing: 8;
+}
+
+.card-name {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #002855;
+}
+
+/* Category pill colors */
+.pill-blue {
+    -fx-background-color: #e3f2fd;
+    -fx-text-fill: #0056b3;
+    -fx-background-radius: 20;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 10 3 10;
+    -fx-min-width: 0;
+    -fx-max-width: infinity;
+}
+
+.pill-green {
+    -fx-background-color: #e8f5e9;
+    -fx-text-fill: #2e7d32;
+    -fx-background-radius: 20;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 10 3 10;
+}
+
+.pill-gold {
+    -fx-background-color: #fff8e1;
+    -fx-text-fill: #92400e;
+    -fx-background-radius: 20;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 10 3 10;
+}
+
+.pill-grey {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #475569;
+    -fx-background-radius: 20;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 10 3 10;
+}
+
+/* Location, specialty, hours text */
+.card-meta {
+    -fx-font-size: 11px;
+    -fx-text-fill: #6b7a8d;
+}
+
+/* View Details button */
+.details-button {
+    -fx-background-color: #002855;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 0 10 0;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.details-button:hover {
+    -fx-background-color: #0056b3;
+}

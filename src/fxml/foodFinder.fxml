@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane
+    xmlns="http://javafx.com/javafx"
+    xmlns:fx="http://javafx.com/fxml"
+    fx:controller="foodFinderController"
+    stylesheets="@../css/foodFinderStyle.css"
+    prefWidth="1100"
+    prefHeight="700">
+
+    <!-- ============================================================
+         SIDEBAR — Fixed left panel containing the app logo,
+         navigation buttons for all 5 screens, and the
+         offline badge. Food Finder button is set as active.
+    ============================================================ -->
+    <left>
+        <VBox prefWidth="220" spacing="4" styleClass="sidebar">
+
+            <!-- App logo with fish icon and POLARIS name -->
+            <HBox alignment="CENTER_LEFT" spacing="12"
+                style="-fx-padding: 0 0 30 8;">
+                <Label text="🐟" styleClass="logo-icon"/>
+                <VBox spacing="2">
+                    <Label text="POLARIS" styleClass="logo-name"/>
+                    <Label text="CITY GUIDE" styleClass="logo-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <Label text="MAIN MENU" styleClass="nav-label"/>
+
+            <!-- Navigation buttons — Food Finder is active -->
+            <Button fx:id="btnHome" text="  🏠  Home"
+                maxWidth="Infinity" onAction="#goHome"
+                styleClass="nav-button"/>
+            <Button fx:id="btnFood" text="  🐟  Food Finder"
+                maxWidth="Infinity" onAction="#goFoodFinder"
+                styleClass="nav-button-active"/>
+            <Button fx:id="btnHeritage" text="  🏛️  Heritage Viewer"
+                maxWidth="Infinity" onAction="#goHeritage"
+                styleClass="nav-button"/>
+            <Button fx:id="btnTransport" text="  🚐  Transport Guide"
+                maxWidth="Infinity" onAction="#goTransport"
+                styleClass="nav-button"/>
+            <Button fx:id="btnFestival" text="  📅  Festival Calendar"
+                maxWidth="Infinity" onAction="#goFestival"
+                styleClass="nav-button"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Badge shown at the bottom indicating offline support -->
+            <HBox alignment="CENTER_LEFT" spacing="8"
+                styleClass="about-badge">
+                <Label text="📶" style="-fx-font-size: 13px;"/>
+                <Label text="About Us" styleClass="about-us"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <!-- ============================================================
+         MAIN CONTENT — Contains the page header, search box,
+         results label, and the scrollable food card grid
+    ============================================================ -->
+    <center>
+        <VBox styleClass="content-area">
+
+            <!-- ============================================================
+                 PAGE HEADER — Shows the breadcrumb navigation path,
+                 page title, subtitle, search input with category
+                 dropdown, and area chip buttons for quick filtering
+            ============================================================ -->
+            <VBox styleClass="page-header" spacing="4">
+
+                <!-- Breadcrumb showing current location in the app -->
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <Label text="🏠 Home"
+                        styleClass="breadcrumb-link"
+                        onMouseClicked="#goHome"/>
+                    <Label text="›" styleClass="breadcrumb-sep"/>
+                    <Label text="Food Finder" styleClass="breadcrumb-current"/>
+                </HBox>
+
+                <Label text="Bangus Capital Food Finder 🐟"
+                    styleClass="page-title"/>
+                <Label
+                    text="Discover the best culinary spots featuring Dagupan's famous Bonuan Bangus."
+                    styleClass="page-subtitle"/>
+
+                <!-- ============================================================
+                     SEARCH BOX — Contains the food place search input,
+                     category dropdown for filtering by dining type,
+                     and area chip buttons for filtering by location
+                ============================================================ -->
+                <VBox styleClass="search-box">
+
+                    <!-- Search input and category dropdown side by side -->
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <TextField fx:id="searchInput"
+                            promptText="🔍  Search for Bonuan Bangus spots..."
+                            onKeyReleased="#handleSearch"
+                            styleClass="search-input"
+                            HBox.hgrow="ALWAYS"/>
+                        <ComboBox fx:id="categoryFilter"
+                            promptText="All Categories"
+                            onAction="#handleCategoryFilter"
+                            styleClass="category-dropdown"
+                            prefWidth="200"/>
+                    </HBox>
+
+                    <!-- Quick access buttons for filtering by barangay area -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="📍 Suggested Areas:" styleClass="chip-label"/>
+                        <Button fx:id="filterAll"          text="All"           onAction="#filterHeritage" styleClass="filter-heritage-active"/>
+                        <Button fx:id="filterBonuanGueset" text="Bonuan Gueset" onAction="#filterHeritage" styleClass="filter-heritage-inactive"/>
+                        <Button fx:id="filterArellanoSt"   text="Arellano St."  onAction="#filterHeritage" styleClass="filter-heritage-inactive"/>
+                        <Button fx:id="filterPantalHub"    text="Pantal"        onAction="#filterHeritage" styleClass="filter-heritage-inactive"/>
+                        <Button fx:id="filterTondaligan"   text="Tondaligan"    onAction="#filterHeritage" styleClass="filter-heritage-inactive"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- Label showing the total number of food places currently displayed -->
+            <HBox styleClass="results-bar">
+                <Label fx:id="resultsLabel"
+                    text="Showing all places in Dagupan City"
+                    styleClass="results-label"/>
+            </HBox>
+
+            <!-- ============================================================
+                 FOOD CARDS GRID — Scrollable 3-column grid that is
+                 populated dynamically by foodFinderController.java.
+                 Each card shows the place name, category pill,
+                 location, specialty, hours, and a details button.
+            ============================================================ -->
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                styleClass="cards-scroll">
+
+                <GridPane fx:id="foodCardContainer"
+                    hgap="20" vgap="20"
+                    prefWidth ="880"
+                    style="-fx-padding: 0 0 40 0;"
+                    maxWidth="Infinity">
+
+                    <!-- Three equal columns for food cards -->
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33"/>
+                    </columnConstraints>
+
+                    <!-- Food cards are loaded here dynamically from the database -->
+
+                </GridPane>
+            </ScrollPane>
+        </VBox>
+    </center>
+
+</BorderPane>

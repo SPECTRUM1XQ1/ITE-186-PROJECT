@@ -1,0 +1,325 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                  POLARIS — DAGUPAN CITY GUIDE                    ║
+║              "Navigate the Bangus Capital"                       ║
+╠══════════════════════════════════════════════════════════════════╣
+║  ITE-399  →  Web App        (HCI)                                ║
+║  ITE-186  →  Desktop App    (Computer Programming)               ║
+║  Database →  SQLite         (polaris.db)                         ║
+╚══════════════════════════════════════════════════════════════════╝
+
+════════════════════════════════════════════════════════════════════
+ PROJECT OVERVIEW
+════════════════════════════════════════════════════════════════════
+
+  App Name    : POLARIS
+  Tagline     : Navigate the Bangus Capital
+  Purpose     : Offline tourist guide for Dagupan City, Philippines
+  Target User : Tourists visiting Dagupan City
+  Key Feature : Works 100% offline — no internet required
+
+  4 Main Features:
+    1. Bangus Capital Food Finder
+       → Searchable directory of local eateries and restaurants
+
+    2. Heritage Map Viewer
+       → Historical trivia and snapshots of local landmarks
+
+    3. Local Transport Guide
+       → Jeepney and tricycle routes for barangay navigation
+
+    4. Festival Calendar
+       → Offline schedule of annual Bangus Festival events
+
+════════════════════════════════════════════════════════════════════
+ TECH STACK
+════════════════════════════════════════════════════════════════════
+
+  ITE-399 (Web)
+    Language  : HTML, CSS, JavaScript
+    Icons     : Font Awesome (downloaded locally for offline use)
+    IDE       : VS Code
+
+  ITE-186 (Desktop)
+    Language  : Java
+    UI        : JavaFX + SceneBuilder (FXML)
+    Styling   : JavaFX CSS (external .css files)
+    Database  : SQLite (polaris.db via JDBC driver)
+    IDE       : VS Code
+
+════════════════════════════════════════════════════════════════════
+ FILE STRUCTURE — ITE-399 (Web)
+════════════════════════════════════════════════════════════════════
+
+  ITE-399/
+  ├── css/
+  │   ├── homeStyle.css
+  │   └── style.css
+  ├── html/
+  │   ├── home.html
+  │   ├── Food_Find.html
+  │   ├── Heritage_View.html
+  │   ├── Transport_Guide.html
+  │   └── Festival_Calendar.html
+  ├── Image/
+  ├── fontawesome/          ← downloaded locally
+  │   ├── css/
+  │   └── webfonts/
+  ├── script.js
+  └── README.md
+
+════════════════════════════════════════════════════════════════════
+ FILE STRUCTURE — ITE-186 (Desktop)
+════════════════════════════════════════════════════════════════════
+
+  ITE-186/
+  ├── lib/
+  │   └── sqlite-jdbc-3.x.x.jar
+  ├── src/
+  │   ├── css/
+  │   │   ├── homeStyle.css
+  │   │   ├── foodFinderStyle.css
+  │   │   ├── heritageStyle.css
+  │   │   ├── transportStyle.css
+  │   │   └── festivalStyle.css
+  │   ├── database/
+  │   │   └── polaris.db
+  │   ├── fxml/
+  │   │   ├── home.fxml
+  │   │   ├── foodFinder.fxml
+  │   │   ├── heritageView.fxml
+  │   │   ├── transportGuide.fxml
+  │   │   └── festivalCalendar.fxml
+  │   └── java/
+  │       ├── App.java
+  │       ├── DatabaseHelper.java
+  │       ├── homeController.java
+  │       ├── foodFinderController.java
+  │       ├── heritageController.java
+  │       ├── transController.java
+  │       └── festivalController.java
+  ├── bin/
+  ├── .vscode/
+  │   └── settings.json
+  └── README.md
+
+════════════════════════════════════════════════════════════════════
+ DATABASE STRUCTURE — polaris.db
+════════════════════════════════════════════════════════════════════
+
+  TABLE: food_places
+  ─────────────────────────────────────────────
+  id           INTEGER  PRIMARY KEY AUTOINCREMENT
+  name         TEXT     NOT NULL
+  category     TEXT     NOT NULL
+  location     TEXT     NOT NULL
+  specialty    TEXT     NOT NULL
+  hours        TEXT     NOT NULL
+  price_range  TEXT     NOT NULL
+
+  TABLE: landmarks
+  ─────────────────────────────────────────────
+  id           INTEGER  PRIMARY KEY AUTOINCREMENT
+  name         TEXT     NOT NULL
+  category     TEXT     NOT NULL
+  location     TEXT     NOT NULL
+  description  TEXT     NOT NULL
+  history      TEXT     NOT NULL
+
+  TABLE: routes
+  ─────────────────────────────────────────────
+  id           INTEGER  PRIMARY KEY AUTOINCREMENT
+  type         TEXT     NOT NULL
+  destination  TEXT     NOT NULL
+  path_in      TEXT     NOT NULL
+  path_out     TEXT     NOT NULL
+  terminal     TEXT     NOT NULL
+  fare         TEXT     NOT NULL
+  hours        TEXT     NOT NULL
+  landmarks    TEXT
+  is_twoway    INTEGER  DEFAULT 1
+
+  TABLE: festival_events
+  ─────────────────────────────────────────────
+  id           INTEGER  PRIMARY KEY AUTOINCREMENT
+  name         TEXT     NOT NULL
+  date         TEXT     NOT NULL
+  location     TEXT     NOT NULL
+  description  TEXT     NOT NULL
+  time         TEXT     NOT NULL
+  is_highlight INTEGER  DEFAULT 0
+
+════════════════════════════════════════════════════════════════════
+ DEVELOPMENT PLAN / ROADMAP
+════════════════════════════════════════════════════════════════════
+
+ PHASE 1 — Web UI Design (ITE-399)                    ✅ DONE
+ ─────────────────────────────────────────────────────
+  home.html                                           ✅
+  Food_Find.html                                      ✅
+  Heritage_View.html                                  ✅
+  Transport_Guide.html                                ✅
+  Festival_Calendar.html                              ✅
+
+ PHASE 2 — JavaFX Initial UI (ITE-186)                ✅ DONE
+ ─────────────────────────────────────────────────────
+  home.fxml + homeController.java                     ✅
+  foodFinder.fxml + foodFinderController.java         ✅
+  heritageView.fxml + heritageController.java         ✅
+  transportGuide.fxml + transController.java          ✅
+  festivalCalendar.fxml + festivalController.java     ✅
+
+  Fixes Applied:
+    Navigation between screens                        ✅
+    GridPane full width cards                         ✅
+    Window size preserved on navigation               ✅
+    External CSS files separated per screen           ✅
+
+ PHASE 3 — Database Setup (ITE-186)                   ✅ DONE
+ ─────────────────────────────────────────────────────
+  SQLite JDBC driver installed in lib/                ✅
+  polaris.db created in src/database/                 ✅
+  DatabaseHelper.java created                         ✅
+  food_places table created and populated             ✅
+  landmarks table created and populated               ✅
+  routes table created and populated                  ✅
+  festival_events table created and populated         ✅
+
+ PHASE 4 — Connect Database to UI (ITE-186)           ✅ DONE
+ ─────────────────────────────────────────────────────
+  homeController     — stats loaded from DB           ✅
+  foodFinderController — cards loaded from DB         ✅
+  heritageController   — cards loaded from DB         ✅
+  transController      — cards loaded from DB         ✅
+  festivalController   — timeline loaded from DB      ✅
+  LocalDateTime added to Festival Calendar            ✅
+  Hardcoded FXML cards removed                        ✅
+
+ PHASE 5 — Search & Filter (ITE-186)                  ❌ NOT STARTED
+ ─────────────────────────────────────────────────────
+  Food Finder
+    Search input queries database                     ❌
+    Category dropdown filters cards                   ❌
+    Area chip buttons filter cards                    ❌
+
+  Heritage Viewer
+    Search input queries database                     ❌
+    Category chip buttons filter cards                ❌
+
+  Transport Guide
+    Search input queries database                     ❌
+    Jeepney / Tricycle tab filter                     ❌
+    Frequent route chip buttons filter                ❌
+
+  Festival Calendar
+    Month tab filter (April / May)                    ❌
+    Main Events filter                                ❌
+
+ PHASE 6 — Sub Features (ITE-186)                     ❌ NOT STARTED
+ ─────────────────────────────────────────────────────
+  "How to get here?" button on Heritage cards         ❌
+    → Shows transport options for that landmark
+  "How to get here?" button on Food Finder cards      ❌
+    → Shows nearest route/transport
+  Transport cards — Nearby Landmarks section          ❌
+    → Shows landmarks along the route
+  Route Visual — landscape road timeline              ❌
+    → Visual two-way route with stop icons
+  Festival Calendar — "Happening Now" indicator       ❌
+    → Red label if event is today
+
+ PHASE 7 — UI Enhancement + Final Polish              ❌ NOT STARTED
+ ─────────────────────────────────────────────────────
+  ITE-399 Web Enhancements
+    Font Awesome local setup                          ❌
+    Page transition animations                        ❌
+    Scroll animations                                 ❌
+    Card hover effects refined                        ❌
+    Loading animations                                ❌
+
+  ITE-186 Desktop Enhancements
+    Ikonli icons setup (replace emojis)               ❌
+    Screen fade transitions on navigation             ❌
+    Card hover effects                                ❌
+    Smooth animations                                 ❌
+
+  Final Testing
+    All navigation works correctly                    ❌
+    Search and filter works correctly                 ❌
+    All data displays properly                        ❌
+    Offline functionality tested                      ❌
+    Window resize tested                              ❌
+
+════════════════════════════════════════════════════════════════════
+ OVERALL PROGRESS
+════════════════════════════════════════════════════════════════════
+
+  Phase 1  ████████████████████  100%  ✅ DONE
+  Phase 2  ████████████████████  100%  ✅ DONE
+  Phase 3  ████████████████████  100%  ✅ DONE
+  Phase 4  ████████████████████  100%  ✅ DONE
+  Phase 5  ░░░░░░░░░░░░░░░░░░░░    0%  ❌ NOT STARTED
+  Phase 6  ░░░░░░░░░░░░░░░░░░░░    0%  ❌ NOT STARTED
+  Phase 7  ░░░░░░░░░░░░░░░░░░░░    0%  ❌ NOT STARTED
+
+  Overall  ████████████░░░░░░░░   57%  🔄 IN PROGRESS
+
+════════════════════════════════════════════════════════════════════
+ NEXT STEPS
+════════════════════════════════════════════════════════════════════
+
+  → Phase 5: Search & Filter
+    Start with Food Finder search
+    Then Heritage, Transport, Festival filters
+
+  → Phase 6: Sub Features
+    "How to get here?" button
+    Route visual timeline
+    Happening Now indicator
+
+  → Phase 7: UI Enhancement
+    Animations and transitions
+    Final testing and polish
+
+════════════════════════════════════════════════════════════════════
+ DESIGN NOTES
+════════════════════════════════════════════════════════════════════
+
+  Color Palette:
+    Navy   : #002855  (sidebar, titles)
+    Blue   : #0056b3  (active elements, buttons)
+    Gold   : #f5a623  (accents, logo, trivia button)
+    White  : #ffffff  (cards, content background)
+    BG     : #f4f7fb  (page background)
+    Muted  : #6b7a8d  (secondary text)
+    Green  : #2e7d32  (tricycle, fare, success)
+    Red    : #e11d48  (highlight events, world record)
+
+  App Identity:
+    Name    : POLARIS
+    Tagline : Navigate the Bangus Capital
+    Meaning : Named after the North Star (Polaris)
+              which has guided sailors and travelers
+              for centuries — just as this app guides
+              tourists through Dagupan City.
+    Logo    : 🐟 (Bangus fish — Dagupan identity)
+
+  HCI Principles Applied:
+    Usability      : No login required, instant access
+    Consistency    : Same sidebar layout across all screens
+    Feedback       : Results label updates on search/filter
+    Visibility     : Breadcrumb shows current location
+    Accessibility  : Icons + text labels (not icons alone)
+    Offline First  : All data stored locally in SQLite
+
+════════════════════════════════════════════════════════════════════
+ TEAM / PROJECT INFO
+════════════════════════════════════════════════════════════════════
+
+  Project  : ITE-186 (Computer Programming)
+             ITE-399 (Human Computer Interaction)
+  Location : Dagupan City, Pangasinan, Philippines
+  Subject  : HCI — Human Computer Interaction
+
+════════════════════════════════════════════════════════════════════
+                    END OF DEVELOPMENT PLAN
+════════════════════════════════════════════════════════════════════

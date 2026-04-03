@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane
+    xmlns="http://javafx.com/javafx"
+    xmlns:fx="http://javafx.com/fxml"
+    fx:controller="heritageController"
+    stylesheets="@../css/heritageStyle.css"
+    prefWidth="1100"
+    prefHeight="700">
+
+    <!-- ============================================================
+         SIDEBAR — Fixed left panel containing the app logo,
+         navigation buttons for all 5 screens, and the offline
+         badge at the bottom. Heritage Viewer button is set as active.
+    ============================================================ -->
+    <left>
+        <VBox prefWidth="220" spacing="4" styleClass="sidebar">
+
+            <!-- App logo showing the fish icon and POLARIS name -->
+            <HBox alignment="CENTER_LEFT" spacing="12"
+                style="-fx-padding: 0 0 30 8;">
+                <Label text="🐟" styleClass="logo-icon"/>
+                <VBox spacing="2">
+                    <Label text="POLARIS" styleClass="logo-name"/>
+                    <Label text="CITY GUIDE" styleClass="logo-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <Label text="MAIN MENU" styleClass="nav-label"/>
+
+            <!-- Navigation buttons that switch between the 5 screens.
+                 Heritage Viewer uses nav-button-active to show it is the current screen. -->
+            <Button fx:id="btnHome"      text="  🏠  Home"             maxWidth="Infinity" onAction="#goHome"       styleClass="nav-button"/>
+            <Button fx:id="btnFood"      text="  🐟  Food Finder"       maxWidth="Infinity" onAction="#goFoodFinder" styleClass="nav-button"/>
+            <Button fx:id="btnHeritage"  text="  🏛️  Heritage Viewer"  maxWidth="Infinity" onAction="#goHeritage"   styleClass="nav-button-active"/>
+            <Button fx:id="btnTransport" text="  🚐  Transport Guide"   maxWidth="Infinity" onAction="#goTransport"  styleClass="nav-button"/>
+            <Button fx:id="btnFestival"  text="  📅  Festival Calendar" maxWidth="Infinity" onAction="#goFestival"   styleClass="nav-button"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Badge at the bottom confirming the app works without internet -->
+            <HBox alignment="CENTER_LEFT" spacing="8" styleClass="about-badge">
+                <Label text="📶" style="-fx-font-size: 13px;"/>
+                <Label text="About Us" styleClass="about-us"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <!-- ============================================================
+         MAIN CONTENT — Contains the page header, search and filter
+         controls, the results count label, and the scrollable
+         heritage card grid
+    ============================================================ -->
+    <center>
+        <VBox styleClass="content-area">
+
+            <!-- ============================================================
+                 PAGE HEADER — Shows the breadcrumb navigation path,
+                 the page title and subtitle, the landmark search input,
+                 and category chip buttons for filtering landmarks by
+                 type such as WWII Sites, Religious, Nature, and Monuments
+            ============================================================ -->
+            <VBox styleClass="page-header" spacing="4">
+
+                <!-- Breadcrumb showing the user's current location in the app -->
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <Label text="🏠 Home"
+                        styleClass="breadcrumb-link"
+                        onMouseClicked="#goHome"/>
+                    <Label text="›" styleClass="breadcrumb-sep"/>
+                    <Label text="Heritage Viewer" styleClass="breadcrumb-current"/>
+                </HBox>
+
+                <Label text="Historical Landmarks 🏛️" styleClass="page-title"/>
+                <Label text="Explore the cultural legacy and landmarks of the Bangus Capital."
+                    styleClass="page-subtitle"/>
+
+                <!-- ============================================================
+                     SEARCH BOX — Contains the landmark search input
+                     and category chip buttons for quick filtering
+                     by landmark type
+                ============================================================ -->
+                <VBox styleClass="search-box">
+
+                    <!-- Search input for filtering landmarks by name, era, or history -->
+                    <TextField fx:id="searchInput"
+                        promptText="🔍  Search landmarks, eras, or history..."
+                        onKeyReleased="#handleSearch"
+                        styleClass="search-input"/>
+
+                    <!-- Category chip buttons for filtering by landmark type -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="⚡ Quick Filter:"  
+                        styleClass="chip-label"/>
+                        <Button fx:id="filterAll" 
+                        text="All"        
+                        onAction="#filterHeritage" 
+                        styleClass="filter-active"/>
+                        <Button fx:id="filterWWIISites"  text="WWII Sites" onAction="#filterHeritage" styleClass="filter-inactive"/>
+                        <Button fx:id="filterReligious"  text="Religious"  onAction="#filterHeritage" styleClass="filter-inactive"/>
+                        <Button fx:id="filterNature"     text="Nature"     onAction="#filterHeritage" styleClass="filter-inactive"/>
+                        <Button fx:id="filterMonuments"  text="Monuments"  onAction="#filterHeritage" styleClass="filter-inactive"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- Label that shows how many landmarks are currently displayed -->
+            <HBox styleClass="results-bar">
+                <Label fx:id="resultsLabel"
+                    text="Showing landmarks in Dagupan City"
+                    styleClass="results-label"/>
+            </HBox>
+
+            <!-- ============================================================
+                 HERITAGE CARDS GRID — Scrollable 2-column grid that is
+                 filled dynamically by heritageController.java using
+                 data from the landmarks table in polaris.db.
+                 Each card shows the landmark image area, category tag,
+                 name, description, location, history, and trivia button.
+                 Cards are not hardcoded here — Java creates them.
+            ============================================================ -->
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                styleClass="cards-scroll">
+
+                <GridPane fx:id="heritageCardContainer"
+                    hgap="20" vgap="20"
+                    maxWidth="Infinity"
+                    style="-fx-padding: 0 0 40 0;">
+
+                    <!-- Two equal columns for heritage cards -->
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                    </columnConstraints>
+
+                    <!-- Heritage cards are loaded here dynamically from the database -->
+
+                </GridPane>
+            </ScrollPane>
+        </VBox>
+    </center>
+
+</BorderPane>

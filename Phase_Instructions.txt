@@ -1,0 +1,621 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║         POLARIS — PHASE INSTRUCTIONS & DEVELOPMENT STEPS            ║
+║     "How we built each phase, what to consider before coding"       ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+  This document explains the exact steps taken to build each
+  completed phase of POLARIS, what to think about BEFORE writing
+  any code, and the correct order to do everything in.
+
+  Golden Rule:
+  ─────────────────────────────────────────────────────────────────────
+  ALWAYS think before you code.
+  Plan the structure → design the layout → then write the code.
+  Coding without a plan leads to errors that are hard to fix.
+  ─────────────────────────────────────────────────────────────────────
+
+════════════════════════════════════════════════════════════════════════
+ PHASE 1 — WEB UI DESIGN (ITE-399)
+ Tool: HTML + CSS + Font Awesome
+════════════════════════════════════════════════════════════════════════
+
+  WHAT TO THINK ABOUT BEFORE WRITING CODE
+  ─────────────────────────────────────────────────────────────────────
+  1. What is the purpose of each page?
+     → Home introduces the app and links to all features
+     → Food Finder shows food places with search and filter
+     → Heritage Viewer shows landmarks with category filter
+     → Transport Guide shows routes with type tabs
+     → Festival Calendar shows events in a timeline
+
+  2. What layout will each page use?
+     → Sidebar on the left for navigation
+     → Main content on the right for the feature
+
+  3. What elements does each page need?
+     → Sidebar: logo, nav buttons, offline badge
+     → Content: breadcrumb, title, search box, cards/timeline
+
+  4. What CSS classes will be shared across all pages?
+     → sidebar, nav-button, nav-button-active, offline-badge
+     → page-title, page-subtitle, breadcrumb, search-box
+
+  5. Will the app work offline?
+     → Font Awesome must be downloaded locally, NOT from CDN
+     → No external links allowed
+
+  ─────────────────────────────────────────────────────────────────────
+  STEP-BY-STEP INSTRUCTIONS
+  ─────────────────────────────────────────────────────────────────────
+
+  Step 1 — Create the folder structure
+  ┌─────────────────────────────────────────────────────────────┐
+  │  ITE-399/                                                   │
+  │  ├── html/        ← all .html files go here                 │
+  │  ├── css/         ← all .css files go here                  │
+  │  ├── Image/       ← all images go here                      │
+  │  └── fontawesome/ ← downloaded Font Awesome goes here       │
+  └─────────────────────────────────────────────────────────────┘
+
+  Step 2 — Download Font Awesome locally
+    → Go to fontawesome.com/download
+    → Download the free ZIP
+    → Extract and place in ITE-399/fontawesome/
+    → Link in HTML: <link rel="stylesheet"
+        href="../fontawesome/css/all.min.css">
+    → NEVER use the CDN kit link for offline apps
+
+  Step 3 — Build home.html first
+    → Start with the sidebar layout
+    → Add the hero section with search
+    → Add the stats bar
+    → Add the 4 feature cards
+    → Style with CSS as you go
+
+  Step 4 — Build the remaining 4 pages
+    → Copy the sidebar from home.html to each page
+    → Change only the active nav button per page
+    → Build the unique content section per page:
+       Food_Find.html      → search box + 3-column card grid
+       Heritage_View.html  → search box + 2-column card grid
+       Transport_Guide.html → tabs + 2-column route cards
+       Festival_Calendar.html → timeline with date boxes
+
+  Step 5 — Write the CSS
+    → Use a single style.css first for shared styles
+    → Extract page-specific styles if needed
+    → Use CSS variables for colors so they are consistent
+
+  Step 6 — Test each page
+    → Open in browser
+    → Check that navigation links work
+    → Check that layout looks correct at 1100px width
+    → Check that Font Awesome icons appear offline
+
+════════════════════════════════════════════════════════════════════════
+ PHASE 2 — JAVAFX INITIAL UI (ITE-186)
+ Tool: JavaFX + SceneBuilder + FXML + CSS
+════════════════════════════════════════════════════════════════════════
+
+  WHAT TO THINK ABOUT BEFORE WRITING CODE
+  ─────────────────────────────────────────────────────────────────────
+  1. What is the folder structure for a JavaFX project in VS Code?
+     → src/java/   for all .java controller files
+     → src/fxml/   for all .fxml layout files
+     → src/css/    for all .css styling files
+     → src/database/ for polaris.db
+     → lib/        for external JAR files
+     → bin/        for compiled class files
+
+  2. What file controls what?
+     → FXML  = the visual layout (what the user sees)
+     → CSS   = the styling (colors, fonts, spacing)
+     → Java  = the behavior (what happens when clicked)
+     → These 3 must all be linked together to work
+
+  3. What should the FXML contain?
+     → Static content only: sidebar, header, search box, empty grid
+     → NO hardcoded cards — Java will create those from the database
+
+  4. What naming conventions must be followed?
+     → fx:id in FXML must EXACTLY match @FXML variable in Java
+     → styleClass in FXML must EXACTLY match .class in CSS
+     → onAction method in FXML must EXACTLY match @FXML method in Java
+     → Controller class name must EXACTLY match fx:controller in FXML
+
+  5. What is the correct order of development per screen?
+     → Design FXML layout first
+     → Write CSS classes second
+     → Link CSS to FXML using stylesheets attribute
+     → Write the Java controller last
+     → Test by running App.java
+
+  ─────────────────────────────────────────────────────────────────────
+  STEP-BY-STEP INSTRUCTIONS
+  ─────────────────────────────────────────────────────────────────────
+
+  Step 1 — Set up the project structure
+  ┌─────────────────────────────────────────────────────────────┐
+  │  ITE-186/                                                   │
+  │  ├── lib/                 ← JAR files                       │
+  │  ├── src/                                                   │
+  │  │   ├── java/            ← .java controller files          │
+  │  │   ├── fxml/            ← .fxml layout files              │
+  │  │   ├── css/             ← .css styling files              │
+  │  │   └── database/        ← polaris.db                      │
+  │  ├── bin/                 ← compiled output                  │
+  │  └── .vscode/             ← settings.json                   │
+  └─────────────────────────────────────────────────────────────┘
+
+  Step 2 — Configure settings.json in .vscode/
+    → Tell VS Code where the source files are:
+    {
+        "java.project.sourcePaths": ["src/java"],
+        "java.project.outputPath": "bin",
+        "java.project.referencedLibraries": ["lib/**/*.jar"]
+    }
+
+  Step 3 — Create App.java in src/java/
+    → App.java is the entry point — it opens the first screen
+    → Load home.fxml using File path (NOT getResource)
+    → Use new File("src/fxml/home.fxml").toURI().toURL()
+    → Set window title, size (1100x700), and show the stage
+
+  Step 4 — Build each FXML screen (one at a time)
+    → Create the FXML file in src/fxml/
+    → Use BorderPane as the root element
+    → Add fx:controller pointing to the controller class
+    → Add stylesheets pointing to the CSS file:
+       stylesheets="@../css/homeStyle.css"
+       (@ = relative path from the fxml/ folder)
+    → Build the LEFT sidebar with VBox
+    → Build the CENTER content with VBox
+    → Add fx:id to all elements Java needs to control
+    → Add onAction to all buttons Java needs to handle
+    → Leave the GridPane or VBox container empty (Java fills it)
+
+  Step 5 — Write the CSS file for each screen
+    → Create the CSS file in src/css/
+    → Write one CSS class per visual element
+    → Use JavaFX CSS properties (not HTML CSS):
+       color             → -fx-text-fill
+       background-color  → -fx-background-color
+       border-radius     → -fx-background-radius
+       box-shadow        → -fx-effect: dropshadow(...)
+       cursor: pointer   → -fx-cursor: hand
+    → Name classes to match the styleClass values in FXML
+
+  Step 6 — Write the Java controller for each screen
+    → Create the controller file in src/java/
+    → Declare @FXML variables matching every fx:id in FXML
+    → Write the initialize() method — this runs on screen load
+    → Write navigation methods: goHome(), goFoodFinder(), etc.
+    → Use loadScreen() to switch between screens
+    → Preserve window size before switching:
+       boolean wasMaximized = stage.isMaximized();
+       double w = stage.getWidth();
+       double h = stage.getHeight();
+
+  Step 7 — Fix common errors
+    → If screen does not load: check fx:controller class name
+    → If style not applied: check styleClass name matches CSS
+    → If button does nothing: check onAction method exists with @FXML
+    → If card is full width: use GridPane not FlowPane
+    → If window resets on navigation: use stage size preservation
+
+  Step 8 — Test each screen
+    → Run App.java
+    → Click every nav button to verify navigation works
+    → Verify window size is preserved when navigating
+    → Verify CSS classes are applied correctly
+
+════════════════════════════════════════════════════════════════════════
+ PHASE 3 — DATABASE SETUP (ITE-186)
+ Tool: SQLite + JDBC Driver + DatabaseHelper.java
+════════════════════════════════════════════════════════════════════════
+
+  WHAT TO THINK ABOUT BEFORE WRITING CODE
+  ─────────────────────────────────────────────────────────────────────
+  1. What data does each feature need?
+     → Food Finder  → name, category, location, specialty, hours, price
+     → Heritage     → name, category, location, description, history
+     → Transport    → type, destination, path_in, path_out, terminal,
+                      fare, hours, landmarks, is_twoway
+     → Festival     → name, date, location, description, time, is_highlight
+
+  2. What tables will the database have?
+     → food_places
+     → landmarks
+     → routes
+     → festival_events
+
+  3. What is the correct data type for each column?
+     → TEXT for words and sentences
+     → INTEGER for whole numbers and true/false flags (0 or 1)
+     → INTEGER PRIMARY KEY AUTOINCREMENT for the id column
+
+  4. Where will the database file be stored?
+     → src/database/polaris.db
+     → The folder must exist BEFORE connecting
+
+  5. How do we prevent duplicate data on app restart?
+     → Use CREATE TABLE IF NOT EXISTS for tables
+     → Use INSERT OR IGNORE for data rows
+
+  ─────────────────────────────────────────────────────────────────────
+  STEP-BY-STEP INSTRUCTIONS
+  ─────────────────────────────────────────────────────────────────────
+
+  Step 1 — Download the SQLite JDBC driver
+    → Go to mvnrepository.com
+    → Search for "SQLite JDBC"
+    → Download the latest .jar file
+    → Paste it into ITE-186/lib/ folder
+    → VS Code will detect it automatically from settings.json
+
+  Step 2 — Create the database folder and file
+    Option A: Using VS Code terminal
+      mkdir src/database
+      (polaris.db will be created automatically by Java)
+
+    Option B: Manually in VS Code
+      Right-click src/ → New Folder → name it "database"
+      (polaris.db will be auto-created when connect() runs)
+
+  Step 3 — Create DatabaseHelper.java in src/java/
+    → Write the connect() method
+       - Creates the database folder if it does not exist
+       - Opens connection to polaris.db using JDBC URL:
+         jdbc:sqlite:src/database/polaris.db
+       - SQLite creates polaris.db automatically if missing
+
+    → Write the createTables() method
+       - Uses CREATE TABLE IF NOT EXISTS for each table
+       - Define columns with correct data types
+       - Only runs if the table does not already exist
+
+    → Write the insertSampleData() method
+       - Uses INSERT OR IGNORE for each data row
+       - Always specify an id so IGNORE works correctly
+       - Includes real Dagupan City data
+
+    → Write the disconnect() method
+       - Closes the connection after all operations
+
+    → Write the query() method
+       - Accepts a SQL string
+       - Returns a ResultSet of matching rows
+
+  Step 4 — Update App.java to initialize the database
+    → Call these in order before loading the FXML:
+       db.connect()
+       db.createTables()
+       db.insertSampleData()
+       db.disconnect()
+    → Then load home.fxml as normal
+
+  Step 5 — Run the app and verify in terminal
+    → Expected output:
+       ✅ Connected: src/database/polaris.db
+       ✅ Tables created.
+       ✅ Data inserted.
+       ✅ Disconnected.
+
+  Step 6 — Verify data with DB Browser for SQLite
+    → Download from sqlitebrowser.org
+    → Open polaris.db with it
+    → Click Browse Data tab
+    → Select each table to see the rows
+    → Confirm all data was inserted correctly
+
+════════════════════════════════════════════════════════════════════════
+ PHASE 4 — CONNECT DATABASE TO UI (ITE-186)
+ Tool: Java + ResultSet + Dynamic Card Creation
+════════════════════════════════════════════════════════════════════════
+
+  WHAT TO THINK ABOUT BEFORE WRITING CODE
+  ─────────────────────────────────────────────────────────────────────
+  1. What is the difference between static and dynamic content?
+     → Static  = content typed directly in FXML, never changes
+     → Dynamic = content created by Java from database, changes
+                 when data changes
+     → Sidebar, header, search box → STATIC (keep in FXML)
+     → Cards, timeline rows        → DYNAMIC (Java creates them)
+
+  2. Should we remove hardcoded cards from FXML?
+     → YES — remove all hardcoded VBox cards from GridPane
+     → YES — remove all hardcoded HBox events from timeline VBox
+     → Keep the GridPane/VBox container — Java fills it
+
+  3. What is the correct order per controller?
+     → initialize() runs on load → calls loadCards(sql)
+     → loadCards(sql) → connects DB → loops rows → creates cards
+     → createCard() → builds one card → returns VBox
+     → card is placed in GridPane at correct column/row
+
+  4. How do we place cards in a 2 or 3 column grid?
+     → Track column and row as integers starting at 0
+     → After each card: column++
+     → When column reaches max (2 or 3): reset to 0, row++
+
+  5. How do we apply CSS to cards created in Java?
+     → Use element.getStyleClass().add("class-name")
+     → Link the CSS file to the card:
+       card.getStylesheets().add(cssPath)
+     → cssPath must be declared as a class variable (not inside method)
+     → Elements created in Java do NOT inherit the screen CSS
+
+  6. Should we use inline styles in Java?
+     → NO — always use CSS classes instead
+     → Inline styles in Java are messy and hard to maintain
+     → Use getStyleClass().add() for all styling
+
+  ─────────────────────────────────────────────────────────────────────
+  STEP-BY-STEP INSTRUCTIONS
+  ─────────────────────────────────────────────────────────────────────
+
+  Step 1 — Update FXML to remove hardcoded cards
+    → Open each FXML file
+    → Find the GridPane or VBox that holds the cards
+    → Delete all hardcoded VBox cards inside it
+    → Keep ONLY the GridPane/VBox container with its
+      columnConstraints — Java will fill the rest
+
+  Step 2 — Add the CSS path variable to the controller
+    → Declare it at the top of the controller class
+    → NOT inside any method (so it is created only once):
+      private String cssPath =
+          new File("src/css/foodFinderStyle.css").toURI().toString();
+
+  Step 3 — Write the loadCards(String sql) method
+    → Clear existing cards: container.getChildren().clear()
+    → Connect to database: db.connect()
+    → Run the query: ResultSet rs = db.query(sql)
+    → Loop through rows: while (rs.next())
+    → Get each column value: rs.getString("name"), etc.
+    → Create a card: VBox card = createCard(name, category, ...)
+    → Place card in grid: GridPane.setColumnIndex(card, col)
+    → Increment column and row counters
+    → Update results label
+    → Disconnect: db.disconnect()
+
+  Step 4 — Write the createCard() method
+    → Accepts all data fields as String parameters
+    → Creates each UI element using new Label(), new Button(), etc.
+    → Applies CSS classes using getStyleClass().add()
+    → Groups elements into VBoxes and HBoxes
+    → Links CSS file: card.getStylesheets().add(cssPath)
+    → Returns the completed VBox card
+
+  Step 5 — Write helper methods for CSS class selection
+    → getEmojiForCategory(String category) → returns emoji String
+    → getImageClassForCategory(String category) → returns CSS class
+    → getPillClassForCategory(String category) → returns CSS class
+    → Use switch/case to match category to correct class
+
+  Step 6 — Wire search and filter to the database
+    → handleSearch(): reads searchInput.getText().trim()
+    → If empty: call loadCards("SELECT * FROM table")
+    → If not empty: call loadCards("SELECT * FROM table WHERE
+        name LIKE '%" + query + "%'")
+    → handleCategoryFilter(): reads categoryFilter.getValue()
+    → If "All": load all, else: WHERE category = 'value'
+    → filterByArea/Route: reads clicked.getText() from ActionEvent
+
+  Step 7 — Add LocalDateTime to Festival Calendar
+    → Get today: LocalDate today = LocalDate.now()
+    → Format it: DateTimeFormatter.ofPattern("EEEE, MMMM dd, yyyy")
+    → Set todayLabel.setText("📅 Today: " + formattedDate)
+    → Write showNextEvent(today) to find next upcoming event
+    → Compare today to each event date using ChronoUnit.DAYS
+    → Set nextEventLabel with days remaining or HAPPENING TODAY
+
+  Step 8 — Add database stats to Home screen
+    → In homeController.initialize(), call loadStats()
+    → Run COUNT(*) query for each table
+    → Set each stat label: statRestaurants.setText(total + "+")
+
+  Step 9 — Test each screen
+    → Run App.java
+    → Navigate to each screen
+    → Verify cards load from the database
+    → Verify search filters cards correctly
+    → Verify category/tab filters work
+    → Verify stat counts show on home screen
+    → Verify today's date and next event show on festival screen
+
+════════════════════════════════════════════════════════════════════════
+ LINKING RULES — HOW FXML, CSS, AND JAVA CONNECT
+════════════════════════════════════════════════════════════════════════
+
+  ─────────────────────────────────────────────────────────────────────
+  How FXML links to CSS
+  ─────────────────────────────────────────────────────────────────────
+    In the root BorderPane of the FXML file:
+      stylesheets="@../css/homeStyle.css"
+
+    The @ means: relative to the location of this FXML file.
+    Since FXML is in src/fxml/, the path goes:
+      ../ = up one level to src/
+      css/ = into the css folder
+      homeStyle.css = the CSS file
+
+  ─────────────────────────────────────────────────────────────────────
+  How FXML links to Java
+  ─────────────────────────────────────────────────────────────────────
+    In the root BorderPane of the FXML file:
+      fx:controller="homeController"
+
+    This tells JavaFX to use homeController.java to handle
+    all @FXML variables and event methods for this screen.
+
+  ─────────────────────────────────────────────────────────────────────
+  How Java links to CSS (for dynamic elements)
+  ─────────────────────────────────────────────────────────────────────
+    Elements created in Java do not automatically get the
+    screen's CSS. You must link it manually:
+
+    String cssPath = new File("src/css/foodFinderStyle.css")
+        .toURI().toString();
+
+    card.getStylesheets().add(cssPath);
+    card.getStyleClass().add("food-card");
+
+  ─────────────────────────────────────────────────────────────────────
+  How Java links to FXML elements
+  ─────────────────────────────────────────────────────────────────────
+    FXML element:    fx:id="searchInput"
+    Java variable:   @FXML private TextField searchInput;
+    → Must EXACTLY match — case sensitive
+
+    FXML event:      onAction="#handleSearch"
+    Java method:     @FXML private void handleSearch() { }
+    → Must EXACTLY match — case sensitive
+
+  ─────────────────────────────────────────────────────────────────────
+  How Java links to Database
+  ─────────────────────────────────────────────────────────────────────
+    Declare in controller:
+      private DatabaseHelper db = new DatabaseHelper();
+
+    Use in loadCards():
+      db.connect();
+      ResultSet rs = db.query("SELECT * FROM food_places");
+      while (rs.next()) {
+          String name = rs.getString("name");
+      }
+      db.disconnect();
+
+════════════════════════════════════════════════════════════════════════
+ WHAT TO CONSIDER BEFORE WRITING ANY CODE
+════════════════════════════════════════════════════════════════════════
+
+  Ask yourself these questions EVERY TIME before coding:
+
+  ┌─────────────────────────────────────────────────────────────────┐
+  │  1. STRUCTURE                                                   │
+  │     What folders and files do I need?                          │
+  │     Do all the necessary folders already exist?                │
+  │                                                                 │
+  │  2. PURPOSE                                                     │
+  │     What is this screen/feature supposed to do?                │
+  │     What data does it need to show?                            │
+  │                                                                 │
+  │  3. LAYOUT                                                      │
+  │     What layout containers will I use?                         │
+  │     (BorderPane, VBox, HBox, GridPane, StackPane)              │
+  │     What is static? What is dynamic?                           │
+  │                                                                 │
+  │  4. DATA                                                        │
+  │     Where does the data come from? (database or hardcoded?)    │
+  │     What table and columns do I need?                          │
+  │     What SQL query will get the right data?                    │
+  │                                                                 │
+  │  5. NAMING                                                      │
+  │     Do all fx:id names match @FXML variable names?             │
+  │     Do all styleClass names match CSS class names?             │
+  │     Do all onAction names match @FXML method names?            │
+  │                                                                 │
+  │  6. CSS                                                         │
+  │     Is the CSS file linked in the FXML via stylesheets?        │
+  │     For Java-created elements: is cssPath linked to the card?  │
+  │     Am I using CSS classes instead of inline styles?           │
+  │                                                                 │
+  │  7. ORDER                                                       │
+  │     FXML layout → CSS styling → Java controller → Test         │
+  │     Never write the controller before the FXML is ready        │
+  │                                                                 │
+  │  8. DATABASE                                                    │
+  │     Did I call db.connect() before db.query()?                 │
+  │     Did I call db.disconnect() after all queries are done?     │
+  │     Does the folder src/database/ exist?                       │
+  └─────────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════════════
+ CORRECT ORDER OF DEVELOPMENT — SUMMARY
+════════════════════════════════════════════════════════════════════════
+
+  For each new screen or feature, always follow this order:
+
+  ┌───────────────────────────────────────────────────────────────┐
+  │                                                               │
+  │   Step 1 — Plan the layout on paper or in your head          │
+  │             What sections? What containers? Static/dynamic?   │
+  │                                                               │
+  │   Step 2 — Build the FXML layout                             │
+  │             Add fx:id, onAction, stylesheets, fx:controller   │
+  │             Leave card containers empty                        │
+  │                                                               │
+  │   Step 3 — Write the CSS file                                │
+  │             One class per visual element                       │
+  │             Use -fx- prefix for all JavaFX properties         │
+  │                                                               │
+  │   Step 4 — Link CSS to FXML                                  │
+  │             stylesheets="@../css/fileName.css"                │
+  │             Verify classes match between FXML and CSS         │
+  │                                                               │
+  │   Step 5 — Write the Java controller                         │
+  │             Declare @FXML variables                           │
+  │             Write initialize() to load data on startup        │
+  │             Write loadCards() to query DB and build cards     │
+  │             Write createCard() to build one card per row      │
+  │             Write helper methods for emoji/class selection    │
+  │             Write search and filter handlers                  │
+  │             Write navigation methods                          │
+  │                                                               │
+  │   Step 6 — Link CSS to Java-created elements                 │
+  │             Declare cssPath as a class variable               │
+  │             Add card.getStylesheets().add(cssPath)            │
+  │             Use getStyleClass().add() instead of setStyle()   │
+  │                                                               │
+  │   Step 7 — Test                                              │
+  │             Run App.java                                      │
+  │             Verify layout, data, search, navigation          │
+  │             Fix errors using terminal output                  │
+  │                                                               │
+  └───────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════════════
+ COMMON MISTAKES AND HOW TO AVOID THEM
+════════════════════════════════════════════════════════════════════════
+
+  ❌ Using inline styles in Java instead of CSS classes
+     Fix: Always use getStyleClass().add("class-name")
+
+  ❌ Forgetting to link cssPath to dynamically created cards
+     Fix: Always add card.getStylesheets().add(cssPath)
+
+  ❌ Declaring cssPath inside a method (recreated every card)
+     Fix: Declare cssPath as a class-level private variable
+
+  ❌ fx:id not matching @FXML variable name exactly
+     Fix: Copy-paste the name from FXML to Java
+
+  ❌ onAction method name not matching @FXML method name
+     Fix: Copy-paste the method name from FXML to Java
+
+  ❌ Hardcoded cards still in FXML after connecting database
+     Fix: Delete all VBox cards inside GridPane in FXML
+
+  ❌ Calling db.query() without calling db.connect() first
+     Fix: Always connect → query → disconnect in that order
+
+  ❌ Forgetting to call db.disconnect() after queries
+     Fix: Always add db.disconnect() at the end of loadCards()
+
+  ❌ Using FlowPane for cards instead of GridPane
+     Fix: Always use GridPane with percentWidth columnConstraints
+
+  ❌ Window size resets when navigating between screens
+     Fix: Save width, height, and isMaximized before switching
+
+  ❌ src/database/ folder does not exist before connecting
+     Fix: Create folder manually OR add mkdirs() in connect()
+
+  ❌ Wrong CSS file path in stylesheets attribute
+     Fix: stylesheets="@../css/correctFileName.css"
+          The file name must exactly match the actual CSS file
+
+════════════════════════════════════════════════════════════════════════
+                    END OF PHASE INSTRUCTIONS
+════════════════════════════════════════════════════════════════════════

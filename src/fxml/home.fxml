@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Home Screen -->
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<!--
+  ============================================================
+  home.fxml — Main Home Screen
+  Controller: homeController.java
+  CSS: homeStyle.css
+
+  HOW CSS IS LINKED:
+  stylesheets="@../css/homeStyle.css"
+  @ = relative to THIS fxml file (src/fxml/)
+  ../ = go up to src/
+  css/homeStyle.css = the CSS file
+  ============================================================
+-->
+
+<BorderPane
+    xmlns="http://javafx.com/javafx"
+    xmlns:fx="http://javafx.com/fxml"
+    fx:controller="homeController"
+    stylesheets="@../css/homeStyle.css"
+    prefWidth="1100"
+    prefHeight="700">
+
+    <!-- ================================================
+         LEFT: SIDEBAR
+    ================================================ -->
+    <left>
+        <!-- styleClass="sidebar" matches .sidebar in CSS -->
+        <VBox
+            prefWidth="220"
+            spacing="4"
+            styleClass="sidebar">
+
+            <!-- LOGO BLOCK -->
+            <HBox alignment="CENTER_LEFT" spacing="12"
+                style="-fx-padding: 0 0 30 8;">
+
+                <!-- styleClass="logo-icon" matches .logo-icon in CSS -->
+                <Label text="🐟" styleClass="logo-icon"/>
+
+                <VBox spacing="2">
+                    <!-- styleClass="logo-name" matches .logo-name in CSS -->
+                    <Label text="POLARIS" styleClass="logo-name"/>
+                    <Label text="CITY GUIDE" styleClass="logo-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <!-- NAV SECTION LABEL -->
+            <Label text="MAIN MENU" styleClass="nav-label"/>
+
+            <!-- NAV BUTTONS -->
+            <!-- Home = active page so uses nav-button-active -->
+            <Button
+                fx:id="btnHome"
+                text="  🏠  Home"
+                maxWidth="Infinity"
+                onAction="#goHome"
+                styleClass="nav-button-active"/>
+
+            <!-- Other pages = inactive so uses nav-button -->
+            <Button
+                fx:id="btnFood"
+                text="  🐟  Food Finder"
+                maxWidth="Infinity"
+                onAction="#goFoodFinder"
+                styleClass="nav-button"/>
+
+            <Button
+                fx:id="btnHeritage"
+                text="  🏛️  Heritage Viewer"
+                maxWidth="Infinity"
+                onAction="#goHeritage"
+                styleClass="nav-button"/>
+
+            <Button
+                fx:id="btnTransport"
+                text="  🚐  Transport Guide"
+                maxWidth="Infinity"
+                onAction="#goTransport"
+                styleClass="nav-button"/>
+
+            <Button
+                fx:id="btnFestival"
+                text="  📅  Festival Calendar"
+                maxWidth="Infinity"
+                onAction="#goFestival"
+                styleClass="nav-button"/>
+
+            <!-- Spacer -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- OFFLINE BADGE -->
+            <HBox alignment="CENTER_LEFT" spacing="8"
+                styleClass="about-badge">
+                <Label text="📶" style="-fx-font-size: 13px;"/>
+                <Label text="About US" styleClass="about-us"/>
+            </HBox>
+
+        </VBox>
+    </left>
+
+    <!-- ================================================
+         CENTER: MAIN CONTENT
+    ================================================ -->
+    <center>
+        <!-- styleClass="main-scroll" removes default border -->
+        <ScrollPane
+            fitToWidth="true"
+            styleClass="main-scroll">
+
+            <VBox spacing="0">
+
+                <!-- ================================================
+                     HERO SECTION
+                ================================================ -->
+                <StackPane prefHeight="280">
+
+                    <!-- Background gradient -->
+                    <!-- styleClass="hero-section" matches .hero-section in CSS -->
+                    <VBox
+                        styleClass="hero-section"
+                        maxWidth="Infinity"
+                        maxHeight="Infinity"/>
+
+                    <!-- Hero text content -->
+                    <VBox alignment="CENTER" spacing="10"
+                        style="-fx-padding: 40 20 50 20;">
+
+                        <!-- Badge -->
+                        <Label
+                            text="🇵🇭  Dagupan City, Pangasinan"
+                            styleClass="hero-badge"/>
+
+                        <!-- Title -->
+                        <Label
+                            text="Discover Dagupan"
+                            styleClass="hero-title"/>
+
+                        <!-- Subtitle -->
+                        <Label
+                            text="Your Guide Tour Discovering The Bangus Capital of the World."
+                            wrapText="true"
+                            maxWidth="420"
+                            alignment="CENTER"
+                            styleClass="hero-subtitle"/>
+
+                        <!-- Search bar -->
+                        <HBox
+                            alignment="CENTER"
+                            spacing="0"
+                            maxWidth="420"
+                            styleClass="hero-search-box">
+
+                            <TextField
+                                fx:id="heroSearch"
+                                onAction="#handleSearch"
+                                promptText="Search food, landmarks, routes…"
+                                styleClass="hero-search-input"
+                                HBox.hgrow="ALWAYS"/>
+
+                            <Button
+                                fx:id="btnSearch"
+                                text="Search"
+                                onAction="#handleSearch"
+                                styleClass="hero-search-button"/>
+                        </HBox>
+                    </VBox>
+                </StackPane>
+
+                <!-- ================================================
+                     STATS BAR
+                ================================================ -->
+                <HBox alignment="CENTER" styleClass="stats-bar">
+
+                    <VBox alignment="CENTER" HBox.hgrow="ALWAYS"
+                        styleClass="stat-item">
+                        <Label fx:id= "countRestaurant" text="40+" styleClass="stat-value"/>
+                        <Label text="RESTAURANTS" styleClass="stat-label"/>
+                    </VBox>
+
+                    <VBox alignment="CENTER" HBox.hgrow="ALWAYS"
+                        styleClass="stat-item">
+                        <Label fx:id= "countLandmark" text="15+" styleClass="stat-value"/>
+                        <Label text="LANDMARKS" styleClass="stat-label"/>
+                    </VBox>
+
+                    <VBox alignment="CENTER" HBox.hgrow="ALWAYS"
+                        styleClass="stat-item">
+                        <Label fx:id="countRoutes" text="20+" styleClass="stat-value"/>
+                        <Label text="ROUTES" styleClass="stat-label"/>
+                    </VBox>
+
+                    <!-- Last item has no right border -->
+                    <VBox alignment="CENTER" HBox.hgrow="ALWAYS"
+                        styleClass="stat-item-last">
+                        <Label fx:id="countEvents" text="10+" styleClass="stat-value"/>
+                        <Label text="EVENTS" styleClass="stat-label"/>
+                    </VBox>
+
+                </HBox>
+
+                <!-- ================================================
+                     SECTION HEADER
+                ================================================ -->
+                <VBox alignment="CENTER" styleClass="section-header">
+                    <Label text="Explore the City" styleClass="section-title"/>
+                    <Label
+                        text="Choose a category to begin your Dagupan experience"
+                        styleClass="section-subtitle"/>
+                </VBox>
+
+                <!-- ================================================
+                     FEATURE CARDS GRID
+                ================================================ -->
+                <GridPane
+                    hgap="20"
+                    vgap="20"
+                    style="-fx-padding: 0 40 50 40;">
+
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                    </columnConstraints>
+
+                    <!-- CARD 1: Food Finder -->
+                    <VBox
+                        GridPane.columnIndex="0"
+                        GridPane.rowIndex="0"
+                        styleClass="nav-card"
+                        onMouseClicked="#goFoodFinder">
+
+                        <!-- styleClass="accent-blue" = blue top bar -->
+                        <Region prefHeight="4" styleClass="accent-blue"/>
+
+                        <!-- styleClass="icon-blue" = blue background icon -->
+                        <Label text="🐟" styleClass="icon-blue"/>
+
+                        <Label text="Food Finder" styleClass="card-title"/>
+
+                        <Label
+                            text="Locate the best Bonuan Bangus spots and local delicacies."
+                            wrapText="true"
+                            styleClass="card-description"/>
+
+                        <Region VBox.vgrow="ALWAYS"/>
+
+                        <Label text="Explore Eats →" styleClass="card-footer"/>
+                    </VBox>
+
+                    <!-- CARD 2: Heritage Viewer -->
+                    <VBox
+                        GridPane.columnIndex="1"
+                        GridPane.rowIndex="0"
+                        styleClass="nav-card"
+                        onMouseClicked="#goHeritage">
+
+                        <Region prefHeight="4" styleClass="accent-silver"/>
+                        <Label text="🏛️" styleClass="icon-silver"/>
+                        <Label text="Heritage Viewer" styleClass="card-title"/>
+                        <Label
+                            text="Explore historical landmarks, trivia, and local culture."
+                            wrapText="true"
+                            styleClass="card-description"/>
+                        <Region VBox.vgrow="ALWAYS"/>
+                        <Label text="View History →" styleClass="card-footer"/>
+                    </VBox>
+
+                    <!-- CARD 3: Transport Guide -->
+                    <VBox
+                        GridPane.columnIndex="2"
+                        GridPane.rowIndex="0"
+                        styleClass="nav-card"
+                        onMouseClicked="#goTransport">
+
+                        <Region prefHeight="4" styleClass="accent-green"/>
+                        <Label text="🚐" styleClass="icon-green"/>
+                        <Label text="Transport Guide" styleClass="card-title"/>
+                        <Label
+                            text="Jeepney and tricycle routes for every barangay destination."
+                            wrapText="true"
+                            styleClass="card-description"/>
+                        <Region VBox.vgrow="ALWAYS"/>
+                        <Label text="Check Routes →" styleClass="card-footer"/>
+                    </VBox>
+
+                    <!-- CARD 4: Festival Calendar -->
+                    <VBox
+                        GridPane.columnIndex="3"
+                        GridPane.rowIndex="0"
+                        styleClass="nav-card"
+                        onMouseClicked="#goFestival">
+
+                        <Region prefHeight="4" styleClass="accent-gold"/>
+                        <Label text="📅" styleClass="icon-gold"/>
+                        <Label text="Festival Calendar" styleClass="card-title"/>
+                        <Label
+                            text="Full schedule of the Bangus Festival and annual city events."
+                            wrapText="true"
+                            styleClass="card-description"/>
+                        <Region VBox.vgrow="ALWAYS"/>
+                        <Label text="See Schedule →" styleClass="card-footer"/>
+                    </VBox>
+
+                </GridPane>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

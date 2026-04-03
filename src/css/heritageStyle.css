@@ -1,0 +1,319 @@
+/* =====================================================
+   heritageStyle.css
+   Styles for heritageView.fxml
+===================================================== */
+
+/* =====================================================
+   ROOT
+===================================================== */
+.root {
+    -fx-background-color: #f4f7fb;
+}
+
+/* =====================================================
+   SIDEBAR — same across all pages
+===================================================== */
+.sidebar {
+    -fx-background-color: #002855;
+    -fx-padding: 30 16 30 16;
+}
+
+.logo-icon {
+    -fx-background-color: #f5a623;
+    -fx-background-radius: 10;
+    -fx-font-size: 18px;
+    -fx-padding: 8 10 8 10;
+}
+
+.logo-name {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.logo-subtitle {
+    -fx-text-fill: rgba(255,255,255,0.45);
+    -fx-font-size: 9px;
+}
+
+.nav-label {
+    -fx-text-fill: rgba(255,255,255,0.35);
+    -fx-font-size: 9px;
+    -fx-padding: 0 0 6 12;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(255,255,255,0.65);
+    -fx-font-size: 13px;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14 10 14;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(255,255,255,0.09);
+    -fx-text-fill: white;
+}
+
+.nav-button-active {
+    -fx-background-color: rgba(255,255,255,0.13);
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14 10 14;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.about-badge {
+    -fx-background-color: rgba(255,255,255,0.05);
+    -fx-background-radius: 8;
+    -fx-padding: 12 14 12 14;
+}
+
+.about-us{
+    -fx-text-fill: rgba(255,255,255,0.4);
+    -fx-font-size: 11px;
+}
+
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
+.content-area {
+    -fx-background-color: #f4f7fb;
+}
+
+.page-header {
+    -fx-padding: 36 44 0 44;
+    -fx-spacing: 4;
+}
+
+/* =====================================================
+   BREADCRUMB
+===================================================== */
+.breadcrumb-link {
+    -fx-text-fill: #0056b3;
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+}
+
+.breadcrumb-sep {
+    -fx-text-fill: #6b7a8d;
+    -fx-font-size: 11px;
+}
+
+.breadcrumb-current {
+    -fx-text-fill: #6b7a8d;
+    -fx-font-size: 11px;
+}
+
+/* =====================================================
+   PAGE TITLE
+===================================================== */
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #002855;
+}
+
+.page-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6b7a8d;
+}
+
+/* =====================================================
+   SEARCH & FILTER BOX
+===================================================== */
+.search-box {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 20 22 20 22;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);
+    -fx-spacing: 14;
+}
+
+.search-input {
+    -fx-background-color: #fdfdfd;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 13px;
+}
+
+.search-input:focused {
+    -fx-border-color: #0056b3;
+}
+
+.chip-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #6b7a8d;
+    -fx-font-weight: bold;
+}
+
+/* Active filter chip — blue */
+.filter-active {
+    -fx-background-color: #0056b3;
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-border-color: #0056b3;
+    -fx-border-radius: 20;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 18 8 18;
+    -fx-cursor: hand;
+}
+
+.filter-inactive {
+    -fx-background-color: white;
+    -fx-text-fill: #6b7a8d;
+    -fx-background-radius: 20;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 20;
+    -fx-font-size: 12px;
+    -fx-padding: 8 18 8 18;
+    -fx-cursor: hand;
+}
+
+.filter-inactive:hover {
+    -fx-background-color: #0056b3;
+    -fx-text-fill: white;
+    -fx-border-color: #0056b3;
+}
+
+/* =====================================================
+   RESULTS LABEL
+===================================================== */
+.results-bar {
+    -fx-padding: 20 44 10 44;
+}
+
+.results-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6b7a8d;
+}
+
+/* =====================================================
+   SCROLL PANE
+===================================================== */
+.cards-scroll {
+    -fx-background: #f4f7fb;
+    -fx-background-color: #f4f7fb;
+    -fx-border-color: transparent;
+    -fx-padding: 0 44 0 44;
+}
+
+/* =====================================================
+   HERITAGE CARDS
+===================================================== */
+.heritage-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 3);
+    -fx-cursor: hand;
+}
+
+.heritage-card:hover {
+    -fx-border-color: #0056b3;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.14), 20, 0, 0, 5);
+}
+
+/* Card image area — different gradient per landmark type */
+.card-image-ocean {
+    -fx-background-color: linear-gradient(to bottom, #1a3a5c, #0d2137);
+    -fx-background-radius: 16 16 0 0;
+}
+
+.card-image-purple {
+    -fx-background-color: linear-gradient(to bottom, #2d1b4e, #1a0f30);
+    -fx-background-radius: 16 16 0 0;
+}
+
+.card-image-forest {
+    -fx-background-color: linear-gradient(to bottom, #1a2a1a, #0d1a0d);
+    -fx-background-radius: 16 16 0 0;
+}
+
+.card-image-navy {
+    -fx-background-color: linear-gradient(to bottom, #002855, #001a3a);
+    -fx-background-radius: 16 16 0 0;
+}
+
+/* Emoji on image */
+.card-emoji {
+    -fx-font-size: 52px;
+    -fx-opacity: 0.6;
+}
+
+/* Overlay text on image */
+.card-overlay {
+    -fx-padding: 14;
+}
+
+/* Category label e.g. "NATURE & HISTORY" */
+.card-category-tag {
+    -fx-text-fill: #f5a623;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+}
+
+/* Landmark name on image */
+.card-landmark-name {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+/* Card body section */
+.card-body {
+    -fx-padding: 16;
+    -fx-spacing: 10;
+}
+
+/* Description text */
+.card-description {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6b7a8d;
+    -fx-line-spacing: 2;
+}
+
+/* Meta info divider section */
+.card-meta-section {
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 10 0 0 0;
+    -fx-spacing: 6;
+}
+
+/* Location and history text */
+.card-meta {
+    -fx-font-size: 11px;
+    -fx-text-fill: #6b7a8d;
+}
+
+/* Read Full Trivia button — gold */
+.trivia-button {
+    -fx-background-color: #f5a623;
+    -fx-text-fill: #002855;
+    -fx-background-radius: 8;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 0 10 0;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.trivia-button:hover {
+    -fx-opacity: 0.85;
+}

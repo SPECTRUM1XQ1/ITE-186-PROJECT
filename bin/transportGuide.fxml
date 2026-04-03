@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane
+    xmlns="http://javafx.com/javafx"
+    xmlns:fx="http://javafx.com/fxml"
+    fx:controller="transController"
+    stylesheets="@../css/transportStyle.css"
+    prefWidth="1100"
+    prefHeight="700">
+
+    <!-- ============================================================
+         SIDEBAR — Fixed left panel containing the app logo,
+         navigation buttons for all 5 screens, and the
+         offline badge. Transport Guide button is set as active.
+    ============================================================ -->
+    <left>
+        <VBox prefWidth="220" spacing="4" styleClass="sidebar">
+
+            <!-- App logo with fish icon and POLARIS name -->
+            <HBox alignment="CENTER_LEFT" spacing="12"
+                style="-fx-padding: 0 0 30 8;">
+                <Label text="🐟" styleClass="logo-icon"/>
+                <VBox spacing="2">
+                    <Label text="POLARIS" styleClass="logo-name"/>
+                    <Label text="CITY GUIDE" styleClass="logo-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <Label text="MAIN MENU" styleClass="nav-label"/>
+
+            <!-- Navigation buttons — Transport Guide is active -->
+            <Button fx:id="btnHome" text="  🏠  Home"
+                maxWidth="Infinity" onAction="#goHome"
+                styleClass="nav-button"/>
+            <Button fx:id="btnFood" text="  🐟  Food Finder"
+                maxWidth="Infinity" onAction="#goFoodFinder"
+                styleClass="nav-button"/>
+            <Button fx:id="btnHeritage" text="  🏛️  Heritage Viewer"
+                maxWidth="Infinity" onAction="#goHeritage"
+                styleClass="nav-button"/>
+            <Button fx:id="btnTransport" text="  🚐  Transport Guide"
+                maxWidth="Infinity" onAction="#goTransport"
+                styleClass="nav-button-active"/>
+            <Button fx:id="btnFestival" text="  📅  Festival Calendar"
+                maxWidth="Infinity" onAction="#goFestival"
+                styleClass="nav-button"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Badge shown at the bottom indicating offline support -->
+            <HBox alignment="CENTER_LEFT" spacing="8"
+                styleClass="about-badge">
+                <Label text="📶" style="-fx-font-size: 13px;"/>
+                <Label text="About Us" styleClass="about-us"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <!-- ============================================================
+         MAIN CONTENT — Contains the page header, search box,
+         transport type filter tabs, results label, and the
+         scrollable route card grid
+    ============================================================ -->
+    <center>
+        <VBox styleClass="content-area">
+
+            <!-- ============================================================
+                 PAGE HEADER — Shows the breadcrumb navigation path,
+                 page title, subtitle, search input, and frequent
+                 route chip buttons for quick filtering
+            ============================================================ -->
+            <VBox styleClass="page-header" spacing="4">
+
+                <!-- Breadcrumb showing current location in the app -->
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <Label text="🏠 Home"
+                        styleClass="breadcrumb-link"
+                        onMouseClicked="#goHome"/>
+                    <Label text="›" styleClass="breadcrumb-sep"/>
+                    <Label text="Transport Guide"
+                        styleClass="breadcrumb-current"/>
+                </HBox>
+
+                <Label text="Local Transport Guide 🚐"
+                    styleClass="page-title"/>
+                <Label
+                    text="Navigate Dagupan City with ease using local Jeepney and Tricycle routes."
+                    styleClass="page-subtitle"/>
+
+                <!-- ============================================================
+                     SEARCH BOX — Contains the destination search input
+                     and frequent route chip buttons for quick access
+                     to commonly used routes
+                ============================================================ -->
+                <VBox styleClass="search-box">
+                    <TextField fx:id="searchInput"
+                        promptText="🔍  Where are you going? (e.g., Arellano, Tondaligan)"
+                        onKeyReleased="#handleSearch"
+                        styleClass="search-input"/>
+
+                    <!-- Quick access buttons for the most frequent routes -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="🔥 Frequent Routes:"
+                            styleClass="chip-label"/>
+                            <Button fx:id="filterRouteAll" 
+                            text="All"         
+                            onAction="#filterByRoute" 
+                            styleClass="filter-frequent-route-active"/>
+                            <Button 
+                            fx:id="filterRouteTondaligan" 
+                            text="Tondaligan" 
+                            onAction="#filterByRoute" 
+                            styleClass=" 
+                            filter-frequent-route-inactive"/> 
+                            <Button 
+                            fx:id="filterRoutePantal" 
+                            text="Pantal"      
+                            onAction="#filterByRoute" 
+                            styleClass="filter-frequent-route-inactive"/>
+                            <Button 
+                            fx:id="filterRouteLucao" 
+                            text="Lucao"       
+                            onAction="#filterByRoute" 
+                            styleClass="filter-frequent-route-inactive"/>
+                            <Button 
+                            fx:id="filterRouteBonuan" 
+                            text="Bonuan"      
+                            onAction="#filterByRoute" 
+                            styleClass="filter-frequent-route-inactive"/>
+                            <Button 
+                            fx:id="filterRouteDowntown" 
+                            text="Downtown"    
+                            onAction="#filterByRoute" 
+                            styleClass="filter-frequent-route-inactive"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- ============================================================
+                 TYPE TABS — Lets the user switch between viewing
+                 All Routes, Jeepney only, or Tricycle only.
+                 All Routes tab is active by default on load.
+            ============================================================ -->
+            <HBox styleClass="tabs-bar">
+                <Button fx:id="filterAll"      
+                text="🚌  All Routes" 
+                onAction="#filterVehicle"      
+                styleClass="filter-transport-active"/>
+                <Button fx:id="filterJeepney"  
+                text="🚐  Jeepney"    
+                onAction="#filterVehicle"  styleClass="filter-transport-inactive"/>
+                <Button fx:id="filterTricycle" 
+                text="🛺  Tricycle"   
+                onAction="#filterVehicle" styleClass="filter-transport-inactive"/>
+            </HBox>
+
+            <!-- Label showing the total number of routes currently displayed -->
+            <HBox styleClass="results-bar">
+                <Label fx:id="resultsLabel"
+                    text="Showing 4 routes in Dagupan City"
+                    styleClass="results-label"/>
+            </HBox>
+
+            <!-- ============================================================
+                 ROUTE CARDS GRID — Scrollable 2-column grid that is
+                 populated dynamically by transController.java.
+                 Each card shows route type, destination, path,
+                 terminal info, stop pills, and a map button.
+                 Blue accent = Jeepney, Green accent = Tricycle.
+            ============================================================ -->
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                styleClass="cards-scroll">
+
+                <GridPane fx:id="routeCardContainer"
+                    hgap="20" vgap="20" maxWidth="Infinity"
+                    style="-fx-padding: 0 0 40 0;">
+
+                    <!-- Two equal columns for route cards -->
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                    </columnConstraints>
+
+                    <!-- Route cards are loaded here dynamically from the database -->
+
+                </GridPane>
+            </ScrollPane>
+        </VBox>
+    </center>
+
+</BorderPane>

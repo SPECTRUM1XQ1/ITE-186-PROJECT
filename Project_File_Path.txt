@@ -1,0 +1,356 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║              POLARIS — COMPLETE PROJECT FILE PATHS                  ║
+║          "Every file, every folder, every location"                 ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+════════════════════════════════════════════════════════════════════════
+ ITE-399 — WEB PROJECT (HCI)
+════════════════════════════════════════════════════════════════════════
+
+  ITE-399/
+  │
+  ├── css/
+  │   └── homeStyle.css
+  │
+  ├── html/
+  │   ├── home.html
+  │   ├── Food_Find.html
+  │   ├── Heritage_View.html
+  │   ├── Transport_Guide.html
+  │   └── Festival_Calendar.html
+  │
+  ├── Image/
+  │   └── (project images)
+  │
+  └── fontawesome/
+      ├── css/
+      │   └── all.min.css
+      └── webfonts/
+          └── (font files)
+
+════════════════════════════════════════════════════════════════════════
+ ITE-186 — DESKTOP PROJECT (COMPUTER PROGRAMMING)
+════════════════════════════════════════════════════════════════════════
+
+  ITE-186/
+  │
+  ├── .vscode/
+  │   ├── settings.json
+  │   └── launch.jso
+  │
+  ├── bin/
+  │   └── (compiled .class files — auto generated)
+  │  
+  ├── lib/
+  │   └── sqlite-jdbc-3.x.x.jar
+  │
+  ├── src/
+  │   │
+  │   ├── css/
+  │   │   ├── homeStyle.css
+  │   │   ├── foodFinderStyle.css
+  │   │   ├── heritageStyle.css
+  │   │   ├── transportStyle.css
+  │   │   └── festivalStyle.css
+  │   │
+  │   ├── database/
+  │   │   └── polaris.db
+  │   │
+  │   ├── fxml/
+  │   │   ├── home.fxml
+  │   │   ├── foodFinder.fxml
+  │   │   ├── heritageView.fxml
+  │   │   ├── transportGuide.fxml
+  │   │   └── festivalCalendar.fxml
+  │   │
+  │   └── java/
+  │       ├── App.java
+  │       ├── DatabaseHelper.java
+  │       ├── homeController.java
+  │       ├── foodFinderController.java
+  │       ├── heritageController.java
+  │       ├── transController.java
+  │       └── festivalController.java
+  │
+  ├── Development_Plan.txt
+  ├── FXML_Attributes_Reference.txt
+  ├── Java_Reference.txt 
+  ├── Phase_Instructions.txt
+  ├── Project_File_Path.txt 
+  └── README.md
+   
+
+════════════════════════════════════════════════════════════════════════
+ FILE RESPONSIBILITIES
+════════════════════════════════════════════════════════════════════════
+
+  ── JAVA FILES ───────────────────────────────────────────────────────
+
+  App.java
+    Location : src/java/App.java
+    Purpose  : Entry point of the app. Initializes the database,
+               loads home.fxml, and opens the main window.
+
+  DatabaseHelper.java
+    Location : src/java/DatabaseHelper.java
+    Purpose  : Handles all database operations. Opens and closes
+               the connection to polaris.db, creates all 4 tables,
+               inserts Dagupan data, and runs SELECT queries.
+
+  homeController.java
+    Location : src/java/homeController.java
+    Purpose  : Controls home.fxml. Loads live stat counts from
+               the database into the 4 stat labels on startup.
+               Handles search input and navigation.
+
+  foodFinderController.java
+    Location : src/java/foodFinderController.java
+    Purpose  : Controls foodFinder.fxml. Loads food place cards
+               dynamically from the food_places table. Handles
+               search, category dropdown, and area chip filters.
+
+  heritageController.java
+    Location : src/java/heritageController.java
+    Purpose  : Controls heritageView.fxml. Loads heritage cards
+               dynamically from the landmarks table. Handles
+               search input and category chip filters.
+
+  transController.java
+    Location : src/java/transController.java
+    Purpose  : Controls transportGuide.fxml. Loads route cards
+               dynamically from the routes table. Handles search,
+               frequent route chips, and Jeepney/Tricycle tabs.
+
+  festivalController.java
+    Location : src/java/festivalController.java
+    Purpose  : Controls festivalCalendar.fxml. Loads festival
+               timeline rows from the festival_events table.
+               Shows today's date and next upcoming event using
+               LocalDateTime. Handles month filter tabs.
+
+  ── FXML FILES ───────────────────────────────────────────────────────
+
+  home.fxml
+    Location  : src/fxml/home.fxml
+    Controller: homeController.java
+    CSS       : src/css/homeStyle.css
+    Purpose   : Layout for the Home screen. Contains the sidebar,
+                hero section with search, stats bar, and 4 feature
+                navigation cards.
+
+  foodFinder.fxml
+    Location  : src/fxml/foodFinder.fxml
+    Controller: foodFinderController.java
+    CSS       : src/css/foodFinderStyle.css
+    Purpose   : Layout for the Food Finder screen. Contains the
+                sidebar, page header, search input with category
+                dropdown, area chips, results label, and empty
+                GridPane (3 columns) filled by Java.
+
+  heritageView.fxml
+    Location  : src/fxml/heritageView.fxml
+    Controller: heritageController.java
+    CSS       : src/css/heritageStyle.css
+    Purpose   : Layout for the Heritage Viewer screen. Contains
+                the sidebar, page header, search input, category
+                filter chips, results label, and empty GridPane
+                (2 columns) filled by Java.
+
+  transportGuide.fxml
+    Location  : src/fxml/transportGuide.fxml
+    Controller: transController.java
+    CSS       : src/css/transportStyle.css
+    Purpose   : Layout for the Transport Guide screen. Contains
+                the sidebar, page header, search input, frequent
+                route chips, type filter tabs, results label, and
+                empty GridPane (2 columns) filled by Java.
+
+  festivalCalendar.fxml
+    Location  : src/fxml/festivalCalendar.fxml
+    Controller: festivalController.java
+    CSS       : src/css/festivalStyle.css
+    Purpose   : Layout for the Festival Calendar screen. Contains
+                the sidebar, page header with stat boxes, today
+                and next event labels, month filter tabs, and
+                empty timeline VBox filled by Java.
+
+  ── CSS FILES ────────────────────────────────────────────────────────
+
+  homeStyle.css
+    Location : src/css/homeStyle.css
+    Used by  : home.fxml + homeController.java
+    Purpose  : Styles sidebar, hero section, stats bar, feature
+               nav cards, and section headings on the home screen.
+
+  foodFinderStyle.css
+    Location : src/css/foodFinderStyle.css
+    Used by  : foodFinder.fxml + foodFinderController.java
+    Purpose  : Styles sidebar, search box, area chips, food cards,
+               image areas, price tags, category pills, and the
+               details button on the Food Finder screen.
+
+  heritageStyle.css
+    Location : src/css/heritageStyle.css
+    Used by  : heritageView.fxml + heritageController.java
+    Purpose  : Styles sidebar, search box, filter chips, heritage
+               cards, dark gradient image areas, category tags,
+               landmark names, and the trivia button.
+
+  transportStyle.css
+    Location : src/css/transportStyle.css
+    Used by  : transportGuide.fxml + transController.java
+    Purpose  : Styles sidebar, search box, route chips, type tabs,
+               route cards, accent bars, terminal boxes, stop pills,
+               and the view route button.
+
+  festivalStyle.css
+    Location : src/css/festivalStyle.css
+    Used by  : festivalCalendar.fxml + festivalController.java
+    Purpose  : Styles sidebar, header row, stat boxes, month tabs,
+               timeline rows, date boxes, connector lines and dots,
+               event cards, status pills, and action buttons.
+
+  ── DATABASE ─────────────────────────────────────────────────────────
+
+  polaris.db
+    Location : src/database/polaris.db
+    Created  : Automatically by DatabaseHelper.connect() on first run
+    Contains : 4 tables with real Dagupan City data
+
+    Tables:
+      food_places      → 6+ rows of local food places
+      landmarks        → 4+ rows of Dagupan landmarks
+      routes           → 4+ rows of Jeepney and Tricycle routes
+      festival_events  → 5+ rows of Bangus Festival events
+
+  ── CONFIGURATION ────────────────────────────────────────────────────
+
+  settings.json
+    Location : .vscode/settings.json
+    Purpose  : Tells VS Code where the Java source files, output
+               folder, and library JARs are located.
+
+    Content:
+    {
+        "java.project.sourcePaths": ["src/java"],
+        "java.project.outputPath": "bin",
+        "java.project.referencedLibraries": ["lib/**/*.jar"]
+    }
+
+  sqlite-jdbc-3.x.x.jar
+    Location : lib/sqlite-jdbc-3.x.x.jar
+    Purpose  : The JDBC driver that allows Java to connect to and
+               query SQLite databases. Required for DatabaseHelper
+               to work. Downloaded from mvnrepository.com.
+
+  ── DOCUMENTATION FILES ──────────────────────────────────────────────
+
+  POLARIS_Development_Plan.txt
+    Location : ITE-186/POLARIS_Development_Plan.txt
+    Purpose  : Full project overview, file structure, database
+               schema, phase roadmap, progress tracker, design
+               notes, and color palette reference.
+
+  POLARIS_Phase_Instructions.txt
+    Location : ITE-186/POLARIS_Phase_Instructions.txt
+    Purpose  : Step-by-step instructions for each completed phase,
+               what to consider before coding, the correct order
+               of development, linking rules, and common mistakes.
+
+  POLARIS_FXML_Attributes_Reference.txt
+    Location : ITE-186/POLARIS_FXML_Attributes_Reference.txt
+    Purpose  : Complete reference for all FXML attributes used in
+               POLARIS including fx:id, styleClass, onAction,
+               onMouseClicked, onKeyReleased, fx:controller,
+               stylesheets, and layout growth attributes.
+
+  POLARIS_Java_Reference.txt
+    Location : ITE-186/POLARIS_Java_Reference.txt
+    Purpose  : Complete reference for all Java keywords, annotations,
+               modifiers, data types, control flow, JavaFX methods,
+               database methods, navigation methods, LocalDateTime
+               methods, and String methods used in POLARIS.
+
+════════════════════════════════════════════════════════════════════════
+ CONNECTION MAP — HOW ALL FILES LINK TOGETHER
+════════════════════════════════════════════════════════════════════════
+
+  App.java
+    └── loads ──────────────────→ home.fxml
+    └── initializes ─────────── → DatabaseHelper.java
+                                    └── reads/writes → polaris.db
+
+  home.fxml
+    └── fx:controller ──────── → homeController.java
+    └── stylesheets ─────────── → homeStyle.css
+
+  homeController.java
+    └── queries ─────────────── → DatabaseHelper.java
+                                    └── reads ────── → polaris.db
+
+  foodFinder.fxml
+    └── fx:controller ──────── → foodFinderController.java
+    └── stylesheets ─────────── → foodFinderStyle.css
+
+  foodFinderController.java
+    └── queries ─────────────── → DatabaseHelper.java → polaris.db
+    └── getStylesheets().add()   → foodFinderStyle.css
+
+  heritageView.fxml
+    └── fx:controller ──────── → heritageController.java
+    └── stylesheets ─────────── → heritageStyle.css
+
+  heritageController.java
+    └── queries ─────────────── → DatabaseHelper.java → polaris.db
+    └── getStylesheets().add()   → heritageStyle.css
+
+  transportGuide.fxml
+    └── fx:controller ──────── → transController.java
+    └── stylesheets ─────────── → transportStyle.css
+
+  transController.java
+    └── queries ─────────────── → DatabaseHelper.java → polaris.db
+    └── getStylesheets().add()   → transportStyle.css
+
+  festivalCalendar.fxml
+    └── fx:controller ──────── → festivalController.java
+    └── stylesheets ─────────── → festivalStyle.css
+
+  festivalController.java
+    └── queries ─────────────── → DatabaseHelper.java → polaris.db
+    └── getStylesheets().add()   → festivalStyle.css
+
+════════════════════════════════════════════════════════════════════════
+ QUICK FILE LOCATOR
+════════════════════════════════════════════════════════════════════════
+
+  Looking for...              Go to...
+  ──────────────────────────────────────────────────────────────────
+  Home screen layout          src/fxml/home.fxml
+  Home screen styling         src/css/homeStyle.css
+  Home screen logic           src/java/homeController.java
+  Food Finder layout          src/fxml/foodFinder.fxml
+  Food Finder styling         src/css/foodFinderStyle.css
+  Food Finder logic           src/java/foodFinderController.java
+  Heritage layout             src/fxml/heritageView.fxml
+  Heritage styling            src/css/heritageStyle.css
+  Heritage logic              src/java/heritageController.java
+  Transport layout            src/fxml/transportGuide.fxml
+  Transport styling           src/css/transportStyle.css
+  Transport logic             src/java/transController.java
+  Festival layout             src/fxml/festivalCalendar.fxml
+  Festival styling            src/css/festivalStyle.css
+  Festival logic              src/java/festivalController.java
+  Database operations         src/java/DatabaseHelper.java
+  Database file               src/database/polaris.db
+  App entry point             src/java/App.java
+  VS Code config              .vscode/settings.json
+  SQLite driver               lib/sqlite-jdbc-3.x.x.jar
+  Project roadmap             POLARIS_Development_Plan.txt
+  How to build each phase     POLARIS_Phase_Instructions.txt
+  FXML attributes guide       POLARIS_FXML_Attributes_Reference.txt
+  Java keywords guide         POLARIS_Java_Reference.txt
+
+════════════════════════════════════════════════════════════════════════
+                      END OF PROJECT FILE PATHS
+════════════════════════════════════════════════════════════════════════
